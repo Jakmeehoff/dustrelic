@@ -369,6 +369,42 @@ button:disabled{opacity:.54}
 .wallet108 span{display:inline-flex;align-items:center;gap:7px}
 .wallet108 svg{height:16px;width:16px;fill:currentColor;shape-rendering:crispEdges}
 @media(max-height:680px){.lower108{min-height:225px}#pause108 .attrs span{font-size:13px;min-height:19px}}
+</style><style>#menu.dim:has(#stats111){padding:0!important;align-items:center;overflow:hidden}
+#menu.dim section:has(#stats111){width:min(1090px,96vw);max-width:none;padding:0!important;background:#202121!important;overflow:hidden;max-height:none}
+#stats111{display:flex;flex-direction:column;max-height:94vh;font-size:16px;text-align:left;line-height:1.25}
+.bar111,.summary111,#stats111 nav,.summary111>div{display:flex;align-items:center;gap:10px}
+.bar111,.summary111{justify-content:space-between;padding:11px 16px;background:#171719}
+#menu #stats111 button{margin:0;font-size:15px;padding:10px 15px;text-align:center;min-width:110px}
+#menu #stats111 h2{font-size:27px;margin:0;color:#ffe0a0}
+#stats111 .wallet108{border-top:3px double #866e4d}
+.summary111{padding:5px 16px;background:#202121;color:#cfbf9e}
+.summary111 strong{font-size:18px}
+#stats111 nav{padding:4px 15px 12px}
+#menu #stats111 nav button{flex:1;min-width:0}
+#menu #stats111 nav button[aria-pressed=true]{background:#3c564c!important;color:#ffda90!important;border-color:#edc77d!important}
+.rows111{display:grid;gap:12px;grid-template-columns:repeat(var(--cols),minmax(0,1fr));padding:1px 14px;overflow:auto}
+.rows111 article{border:3px double #846d50;background:#171719}
+.rows111 header{background:#263b36;color:#ffdc96;padding:10px 13px;border-bottom:3px double #937957;font-size:18px}
+.rows111 [data-stat]{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:1px solid #35312d}
+.rows111 [data-stat]:last-child{border-bottom:none}
+.rows111 em{white-space:nowrap}
+#stats111 footer{text-align:center;font-size:13px;padding:10px;color:#bfae90}
+@media(max-height:760px),(max-width:1040px){
+#stats111{font-size:15px}.rows111 [data-stat]{padding:5px 9px}.rows111 header{padding:7px 10px}
+#menu #stats111 button{padding:8px 5px;font-size:14px}.bar111{padding:8px 14px}}
+@media(max-width:860px){.rows111{grid-template-columns:1fr}#stats111 nav,.summary111{flex-wrap:wrap}#menu #stats111 nav button{min-width:130px}#menu #stats111 .bar111 button{min-width:70px}#menu #stats111 h2{font-size:20px}}
+#stats111 .rows111.effects111 article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+#stats111 .rows111.effects111 header{grid-column:1/-1}
+#stats111 .rows111.effects111 [data-stat]:nth-child(even){border-right:1px solid #514536}
+@media(max-width:660px){#stats111 .rows111.effects111 article{grid-template-columns:1fr}}
+
+#stats111{height:min(705px,94vh)}
+.rows111{flex:1;grid-template-rows:1fr}
+.rows111:not(.effects111) article{display:flex;flex-direction:column}
+.rows111:not(.effects111) [data-stat]{flex:1}
+@media(max-height:760px),(max-width:1040px){#stats111{height:min(600px,94vh)}}
+@media(max-height:620px){.rows111 [data-stat]{padding-block:3px}}
+@media(max-width:860px){.rows111{grid-template-rows:auto}}
 </style><script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -5979,7 +6015,45 @@ let panels=[
 ['Weapon',{'Attack Power':ap47(school47(P.id)),'Scales with':labels6[school47(P.id)],Damage:mult(dmg()*scale47(P.id)),'Crit Chance':critText47(critRate()),'Crit Damage':mult(stats.multi),'Attack Speed':pct(speedNow()),'Projectile Count':'+'+stats.count,'Projectile Bounces':bounces(),Size:mult(stats.size),'Projectile Range':mult(stats.flight),'Projectile Size':mult(stats.caliber),'Extra Pierces':stats.bore,'Airborne Bonus':pct(stats.skydmg),'Beyond 10 m':pct(stats.farDmg),'Splash Damage':pct(stats.splashPower),'Projectile Speed':mult(stats.shot),Duration:mult(stats.duration),'Damage to Elites':mult(stats.elite),Knockback:mult(stats.push)}],
 ['Melee',{'Weapon size':mult(stats.steel),'Melee reach':ranged22()?'—':fmt(meleeRange(P.id))+' m','Wider arc':fmt(stats.arcBonus)+'°','Bleed over 2s':pct(stats.hemorrhage+(P.id===179?.64:family(P.id)===2||P.id===180||P.id===181?.32:0)),'Shockwave':pct(stats.quakePower),'Echo cut':pct(stats.aftercut),'Extra poise damage':pct(stats.crusher),'Execution bonus':pct(stats.execute),'Cleave stamina':fmt(stats.cleaveSt)}],
 ['Movement & loot',{'Movement Speed':mult(stats.walk),'Extra Jumps':extraJump(),'Jump Height':mult((stats.leap/8)**2),Luck:pct(stats.luck),'Key drop':critText47(keyOdds49()),'Locked coffer':pct(chestOdds49()),'Boss chest':pct(crownOdds26()),Difficulty:mult(stats.difficulty),'Pickup Range':stats.magnet+' m','XP Gain':mult(Math.min(10,stats.xp)),'Gold Gain':mult(stats.gold),'Silver Gain':mult(stats.silver),'Elite Spawn Increase':mult(stats.eliteSpawn),'Powerup Multiplier':mult(stats.boost),'Powerup Drop Chance':pct(Math.min(1,.08*stats.drop))}]]
-if(traits33.some(a=>stats[a[4]]))panels.push(['Relic effects',Object.fromEntries(traits33.filter(a=>stats[a[4]]).map(a=>[a[0],showValue(a[4],stats[a[4]])]))]);panel('sheet','<b>Depth '+(depth+1)+' · Level '+lv+' · '+arms[P.id][0]+'</b><h2>Character stats</h2><div class=columns>'+panels.map(([title,values])=>'<article><header>'+title+'</header>'+Object.entries(values).map(([k,v])=>statRow48(k,v)).join('')+'</article>').join('')+'</div><p>Hover a stat for its breakdown<br>'+statRow48('Stamina',P.cap,'span')+' · '+statRow48('Recovery',stats.regen+'/s','span')+' · Gold '+Math.floor(coins)+' · Silver '+Math.floor(purse.silver)+'</p><small>Projectile count shows bonus shots. Rifle and staff gain a bounce at levels 3, 6 and 9.</small><br><button onclick="pause()">Back</button><button class=primary onclick="play()">Resume</button>')
+if(traits33.some(a=>stats[a[4]]))panels.push(['Relic effects',Object.fromEntries(traits33.filter(a=>stats[a[4]]).map(a=>[a[0],showValue(a[4],stats[a[4]])]))]);
+const [life,attrs,weapon,melee,travel,effects]=panels.map(p=>p[1])
+const pick=(obj,keys)=>Object.fromEntries(keys.map(k=>[k,obj[k]]))
+const ranged=['Projectile Count','Projectile Bounces','Projectile Range','Projectile Size','Extra Pierces','Airborne Bonus','Beyond 10 m','Splash Damage','Projectile Speed']
+const move=['Movement Speed','Extra Jumps','Jump Height','Pickup Range','Difficulty','Elite Spawn Increase','XP Gain']
+const rest=(obj,keys)=>pick(obj,Object.keys(obj).filter(k=>!keys.includes(k)))
+const pages=[
+ ['Overview',[['Attributes',{...attrs,Stamina:P.cap,Recovery:fmt(stats.regen)+'/s'}],['Survival',life],['Weapon',rest(weapon,ranged)]]],
+ ['Melee & ranged',[['Melee',melee],['Projectiles',pick(weapon,ranged)]]],
+ ['Movement & loot',[['Movement & world',pick(travel,move)],['Loot',rest(travel,move)]]]
+]
+if(effects)pages.push(['Relic effects',[['Relic effects',effects]]])
+const names={'Projectile Count':'Bonus shots','Projectile Bounces':'Bounces','Beyond 10 m':'Damage beyond 10 m','Recovery':'Stamina regen','DoT steal':'Life steal from DoT','Elite Spawn Increase':'Elite spawns','Powerup Drop Chance':'Powerup drop'}
+const draw=([title,values])=>'<article><header>'+title+'</header>'+Object.entries(values).map(([k,v])=>statRow48(k,v,'div',names[k]||k)).join('')+'</article>'
+panel('sheet',`<div id="stats111">
+<div class="bar111"><button onclick="pause()">Back</button><h2>Character stats</h2><button class="primary" onclick="play()">Resume</button></div>
+ <div class="wallet108">
+ <span style="color:#93e4ca"><svg viewBox="0 0 16 16"><path d="M6 1h4v4h4v4h-4v4H6V9H2V5h4z"/><path fill="#fff" d="M7 4h2v6H7zM5 6h6v2H5z"/></svg>Level ${lv}</span>
+ ${[['Gold',Math.floor(coins),'#ffcf5c'],['Silver',Math.floor(purse.silver),'#d0d7e0']].map(([label,value,color])=>`<span style="color:${color}"><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z"/><path fill="#0005" d="M5 4h6v8H5z"/><path fill="#fff9" d="M4 3h6v1H5v5H3V5h1zM7 5h2v6H7z"/></svg>${label} ${value}</span>`).join('')}
+ <span style="color:#ffe097"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 4h5v2h1v1h8v5h-2v-2h-2v2h-2V9H8v1H7v2H2v-2H0V6h2zM3 6v4h3V6z"/></svg>Keys ${brass49}</span>
+ </div>
+
+ 
+<div class="summary111"><div>${tile(arms[P.id][0])}<strong style="color:${tints[gradeOf(P.id)]}">${arms[P.id][0]}</strong> · ${weaponType65(P.id)}</div><span>Depth ${depth+1} · ${region33()}</span></div>
+<nav>${pages.map(([name],i)=>'<button aria-pressed="'+(i===0)+'">'+name+'</button>').join('')}</nav>
+<div class="rows111" style="--cols:3">${pages[0][1].map(draw).join('')}</div>
+<footer>Hover over a stat for its breakdown</footer></div>`)
+const view=menu.querySelector('.rows111'),tabs=menu.querySelectorAll('#stats111 nav button')
+tabs.forEach((btn,i)=>btn.onclick=()=>{
+ close38()
+ tabs.forEach(b=>b.setAttribute('aria-pressed',b===btn))
+ view.style.setProperty('--cols',pages[i][1].length)
+ view.classList.toggle('effects111',pages[i][1].length===1);view.innerHTML=pages[i][1].map(draw).join('')
+ view.scrollTop=0
+})
+
+
+
+
 }
 const spoils25=[
 [0,'Marching Seal','heavy','Heavy strikes drive a line of sandstone pillars.'],
@@ -6972,6 +7046,7 @@ const keys48={
  'Movement Speed':'walk',Luck:'luck',Difficulty:'difficulty','Pickup Range':'magnet','XP Gain':'xp','Gold Gain':'gold','Silver Gain':'silver','Elite Spawn Increase':'eliteSpawn','Powerup Multiplier':'boost'
 }
 const info48={
+ 'Projectile Bounces':'Rifles and staves gain a bounce at levels 3, 6 and 9.',
  Armor:'Armor rating converts to damage reduction with diminishing returns.',Evasion:'Evasion rating converts to dodge chance with diminishing returns.',
  Strength:'Each point adds 2 melee attack power.',Dexterity:'Each point adds 2 ranged attack power.',Intelligence:'Each point adds 2 magic attack power.',Agility:'20 points add 5 percentage points of critical chance.',
  'Crit Chance':'Applies to all weapon types. Each point of Agility adds 0.25%.',
