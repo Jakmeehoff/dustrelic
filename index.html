@@ -5022,13 +5022,14 @@ window.addEventListener('blur',close38)
 function panel(m,s){clock79(false);beams58=[];beamSound58(false);close38();capture(false);edge=0;parry=0;mode=m;balance29();keys={};if(P.halo22)P.halo22.visible=false;mouse=guard=false;charge=-1;queue=0;P.heavy=-1;menu.className=m=='title'?'':'dim';menu.innerHTML=m=='title'?s:'<section>'+s+'</section>';document.getElementById('open').style.display='none';if(document.pointerLockElement)document.exitPointerLock();arm51()}
 
 const actions={Crouch:'Crouch',KeyW:'Forward',KeyS:'Backward',KeyA:'Left',KeyD:'Right',ArrowLeft:'Turn left',ArrowRight:'Turn right',ShiftLeft:'Sprint',Jump:'Jump',Mouse0:'Attack',Block:'Block / parry',KeyQ:'Target lock',Tab:'Next target',KeyR:'Swap weapon',KeyF:'Flask',Mouse1:'Toggle cursor',KeyP:'Pause'}
-const defaults={...Object.fromEntries(Object.keys(actions).map(k=>[k,k])),Jump:'Space',Block:'Mouse2',Crouch:'ControlLeft'}
+const defaults={...Object.fromEntries(Object.keys(actions).map(k=>[k,k])),Jump:'Space',Block:'Mouse2',Crouch:location.hostname==='dustrelic.invalid'?'ControlLeft':'KeyC'}
 const slots=['Mouse0','ShiftLeft','Block','KeyQ','Jump','KeyF','Crouch','KeyR']
 let binds={...defaults},listening='',returnTo,saveOK=true
 try{
 let stored=JSON.parse(localStorage.dustKeys||'{}')
 // Preserve remapped stance keys and existing uses of Left Ctrl.
 if(!stored.Crouch&&stored.KeyC&&(stored.KeyC!=='KeyC'||Object.values(stored).includes('ControlLeft')))stored.Crouch=stored.KeyC
+if(defaults.Crouch==='KeyC'&&!stored.platform110&&stored.Crouch==='ControlLeft'&&!Object.values(stored).includes('KeyC'))stored.Crouch='KeyC'
 let custom={}
 for(let action of Object.keys(actions)){
 let prior=action=='Jump'?'KeyE':action=='Block'?'ControlLeft':action
@@ -5042,7 +5043,7 @@ binds[k]=code}
 }catch{saveOK=false}
 const resolve=code=>Object.keys(actions).find(k=>binds[k]===code)
 function keyName(k){let c=binds[k];return ({Mouse0:'LMB',Mouse1:'MMB',Mouse2:'RMB',ControlLeft:'LCtrl',ControlRight:'R Ctrl',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓'})[c]||c.replace(/^(Key|Digit)/,'').replace('Left',' L').replace('Right',' R')}
-function saveKeys(){try{localStorage.dustKeys=JSON.stringify(binds)}catch{saveOK=false}}
+function saveKeys(){try{localStorage.dustKeys=JSON.stringify({...binds,platform110:true})}catch{saveOK=false}}
 function settings(back=returnTo){
 returnTo=back;listening=''
 panel('settings','<b>Controls</b><h2>Key bindings</h2><div class=bindings>'+Object.keys(actions).map(k=>'<button data-k="'+k+'">'+actions[k]+' <em>'+keyName(k)+'</em></button>').join('')+'</div><p>Dodge - Hold '+keyName('Mouse0')+' and press jump</p><p id=hint>'+(saveOK?'Heavy attack - Melee hold '+keyName('Mouse0')+' and release - Range hold '+keyName('Block')+' and '+keyName('Mouse0')+' and release.':'Storage unavailable. Changes last this session.')+'</p><button id=reset>Restore defaults</button><button class=primary id=done>Done</button>')
