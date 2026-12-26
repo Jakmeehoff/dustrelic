@@ -311,7 +311,65 @@ button:disabled{opacity:.54}
 ::-webkit-scrollbar{width:13px;background:#160e09}::-webkit-scrollbar-thumb{background:#886235;border:2px ridge #deb566}
 </style>
 <button id="open" onclick="pause()">☰ Menu</button>
-<script>/*The MIT License
+<style>#menu.dim:has(#pause108){padding:0!important;align-items:center;overflow:hidden}
+#menu.dim section:has(#pause108){padding:0!important;width:min(1170px,96vw);max-width:none;height:min(830px,95vh);max-height:none;overflow:hidden;background:#202121!important}
+#pause108{height:100%;display:flex;flex-direction:column;font-size:16px;line-height:1.32;text-align:left}
+#pause108 nav{display:flex;flex-wrap:wrap;gap:7px;padding:12px;background:#171719;border-bottom:3px double #997b55}
+#menu #pause108 nav button{flex:auto;min-width:0;margin:0;padding:12px 9px;font-size:15px;text-align:center}
+#pause108 nav button:last-child{color:#ffac93}
+.body108{display:flex;flex-direction:column;gap:12px;padding:12px 14px 0;min-height:0;overflow:auto;flex:1}
+.gear108,.lower108>div{background:#171719;border:3px double #816e51}
+.gear108{display:grid;grid-template-columns:32% 1fr;align-items:center}
+#menu #pause108 #slots38{width:100%;margin:0;max-width:none;padding:8px 14px}
+#pause108 .load38{margin:5px 0}
+#pause108 .load38>div{flex:1}
+#pause108 .head38{margin:0;color:#ffce80;font-size:18px}
+.detail108{border-left:1px solid #62523e;padding:12px 20px;display:grid;gap:4px}
+#menu #pause108 p{margin:2px 0 0;max-width:none;font-size:inherit;line-height:inherit}
+#pause108 p br{display:none}
+#pause108 p br+*{margin-left:6px}
+.title108{display:flex;align-items:center;gap:12px;color:#f0d5a7}
+.title108 strong{font-size:23px}
+.title108 span{margin-left:auto;color:#ffce80}
+.meta108{color:#9de6cf}
+.lower108{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:14px;flex:1;min-height:320px}
+.lower108>div{display:flex;flex-direction:column;min-height:0}
+#pause108 header{padding:8px 13px;background:#263b36;color:#ffedcb;border-bottom:3px double #937957;font-size:18px}
+#pause108 header span{float:right;color:#a0e6ce;font-size:16px}
+#menu #pause108 .pack{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));align-content:start;max-height:none;max-width:none;margin:0;padding:9px;gap:6px;overflow:auto;overscroll-behavior:contain}
+#menu #pause108 .slot38{width:auto;text-align:center;line-height:1.18;padding:6px;background:#101113;box-shadow:inset 0 0 0 1px #574c40}
+#menu #pause108 .slot38:hover,#menu #pause108 .slot38:focus{box-shadow:inset 0 0 0 2px var(--c);background:#262327}
+#menu #pause108 .slot38 img{width:52px;height:52px;object-fit:contain;margin-bottom:3px}
+#menu #pause108 .empty108{grid-column:1/-1;font:inherit;color:#baa98c;text-align:center;width:auto;padding:25px;box-shadow:none;background:none}
+#pause108 .attrs{display:grid;flex:1;overflow:auto;margin:5px 12px;line-height:1.12}
+#pause108 .attrs span{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #34302b;color:#e7d6b9;cursor:help}
+#pause108 .attrs em{color:#93e4ca;font-style:normal}
+#pause108 .attrs span:hover{background:#33302c}
+.foot108{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #786449;font-size:14px;color:#c9b899}
+#pause108 #tools96{margin:0!important;border:0!important;padding:3px!important;text-align:center}
+.boss108{text-align:center}
+@media(max-height:760px),(max-width:1050px){
+#pause108{font-size:14px}.body108{gap:8px;padding:8px 10px 0}
+#menu #pause108 nav button{font-size:14px;padding:9px 6px}
+#pause108 nav{padding:8px}.detail108{padding:8px 12px;gap:2px}.title108 strong{font-size:19px}
+#pause108 .attrs{font-size:14px}#pause108 header{padding:5px 10px}
+.lower108{min-height:287px}}
+@media(max-width:810px){.gear108{grid-template-columns:1fr}.lower108{grid-template-columns:1fr 240px}.title108{flex-wrap:wrap}.foot108>span{display:none}}
+@media(max-width:550px){.lower108{grid-template-columns:1fr;grid-template-rows:285px 350px;min-height:655px}}
+#menu #pause108 .slot38 small{display:block;color:#c9ba9f;font-size:12px;margin-top:3px}
+#menu #pause108 .title108 strong{font-size:21px}
+#menu #pause108 .attrs span{font-size:15px}
+#menu .arts108{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;text-align:left;margin:12px 0}
+#menu .arts108 article{width:min(395px,78vw);border:3px double #917956;background:#171719}
+#menu .arts108 header{display:flex;align-items:center;gap:12px;background:#263b36;font-size:19px;padding:9px 15px;color:#ffdc96}
+#menu .arts108 header img{width:48px;height:48px;object-fit:contain}
+#menu .arts108 article>div{display:grid;grid-template-columns:94px auto;border-top:1px solid #4c4236;padding:10px 12px;font-size:15px;line-height:1.3}
+#menu .arts108 article>div span{color:#98e4d1}
+.wallet108{display:flex;align-items:center;justify-content:center;gap:5%;padding:6px 0;background:#191918;border-bottom:1px solid #64543f;flex-wrap:wrap}
+.wallet108 span{display:inline-flex;align-items:center;gap:7px}
+.wallet108 svg{height:16px;width:16px;fill:currentColor;shape-rendering:crispEdges}
+@media(max-height:680px){.lower108{min-height:225px}#pause108 .attrs span{font-size:13px;min-height:19px}}
+</style><script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
 
@@ -673,6 +731,7 @@ let kind=s.kind23=s.spell61==='W'?'water':style23(s),lv=s.weaponLevel||1
 s.age23=0
 root.clear()
 let size=(s.heavy?1.25:1)*(1+.035*Math.min(lv-1,8))
+if(kind==='laser'&&s.o===P&&s.hand107!=null&&P.tools[s.hand107]?.emitter107){s.emitter107=P.tools[s.hand107];return}
 if(kind==='laser'){
 let c=glow(s.source===72?0xff36ea:0x34eaff),len=(s.heavy?4.45:3.1)*size
 box(root,c,0,0,-len*.38,.148,.148,len)
@@ -701,6 +760,7 @@ if(s.sprite23&&(s.kind23==='water'&&s.heavy||s.kind23==='air')){
 }
 if(s.o!==P&&!s.age23&&s.kind23!=='water'){for(let j of [-1,1])box(root,glow(0xff3720),.22*j,0,-.38,.065,.095,.61).rotation.y=-j*.21}
 s.age23+=dt
+if(s.emitter107)return
 let m=s.sprite23
 if(m){
 m.material=frame23(s.kind23,Math.floor(s.age23*15)%4)
@@ -1194,7 +1254,7 @@ function picker97(){
  #kit97 button,#tools96 form button{padding:9px 15px;min-width:64px}
  #desc97{color:#b7e3d2;max-width:530px;line-height:1.5}
  </style>
- <div style="padding:8px;color:#aee7de">Flight · ${keyName('Jump')} up · ${keyName('KeyC')} down · ${keyName('ShiftLeft')} boost</div>
+ <div style="padding:8px;color:#aee7de">Flight · ${keyName('Jump')} up · ${keyName('Crouch')} down · ${keyName('ShiftLeft')} boost</div>
  <form id="kit97" onsubmit="event.preventDefault();grant97(this)">
  <div class="row97"><select name="kind97" aria-label="Category" onchange="list97(this.form)"><option>Weapon</option><option>Relic</option></select>
  <input name="query97" placeholder="Search all gear" type="search" oninput="list97(this.form)">
@@ -2422,6 +2482,30 @@ function helix58(a,d,level,impact=true){
  }
  beams58[hand]={start:time,tool:P.tools[hand],angle:a.angle,heavy,reach,count:impact?count:2,until:time+(heavy?.25:Math.max(.14,(P.attack?.len||.34)*1.45)),room:active||where}
 }
+function tip107(tool){
+ const lens=tool.emitter107
+ return lens?.localToWorld(new V(0,.5,0))
+}
+function pulse107(s){
+ const p=s.root.position,f=dir(s.a)
+ const scale=Math.min(1.65,s.root.scale.x),w=(s.heavy?.116:.084)*scale
+ const len=(s.heavy?3.8:2.65)*scale
+ if(!s.origin107){
+  s.origin107=tip107(s.emitter107)
+  s.forward107=f.clone()
+ }
+ const tip=s.origin107,dist=s.travel||0
+ // Extend from the barrel first, then converge onto the existing simulated path.
+ const end=dist<7?tip.clone().addScaledVector(s.forward107,dist).lerp(p,ease(dist/7)):p
+ const tail=end.clone().addScaledVector(f,-Math.min(len,dist))
+ if(dist<len+3)tail.lerp(tip,1-ease((dist-len)/3))
+ if(end===p||s.forward107.dot(end.clone().sub(tip))>0){
+  ray35(tail,end,w,1)
+  const shift=toward34.clone().multiplyScalar(w*.55)
+  ray35(tail.add(shift),end.clone().add(shift),w*.4,4)
+ }
+}
+
 function drawLaser58(){
  let on=false
  for(let j=0;j<beams58.length;j++){
@@ -2431,8 +2515,9 @@ function drawLaser58(){
    beams58[j]=null;continue
   }
   on=true
-  const yaw58=b.heavy?b.angle:yaw,from=b.tool.localToWorld(new V(0,1.95,0)),side=dir(yaw58+pi/2)
-  const w=(b.heavy?.14:.074)*Math.min(2.3,stats.caliber)*(1+.07*sin(time*44))
+  const yaw58=b.heavy?b.angle:yaw,from=tip107(b.tool),side=dir(yaw58+pi/2)
+  if(!from||dir(yaw58).dot(from.clone().sub(P.p))<.3)continue
+  const w=(b.heavy?.095:.049)*Math.min(1.75,stats.caliber)*(1+.07*sin(time*44))
   for(let k=0;k<Math.min(7,b.count-1);k++){
    const f=dir(yaw58+(k%2?1:-1)*Math.ceil(k/2)*.046),reach=length58(f,b.reach)
    const end=P.p.clone().addScaledVector(f,reach);end.y+=1.18+height28(end)
@@ -2444,7 +2529,7 @@ function drawLaser58(){
    ray35(from.clone().add(offset),end.clone().add(offset),w*.38,4)
    if(!k){
     for(let i=0;i<7;i++){
-     const u=(i/7+time*1.7)%1,q=from.clone().lerp(end,u).addScaledVector(side,.094*sin(u*42+time*8))
+     const u=(i/7+time*1.7)%1,q=from.clone().lerp(end,u).addScaledVector(side,.047*sin(u*42+time*8)*Math.min(1,u*18))
      ray35(q,q.clone().addScaledVector(f,.26),w*.75,6)
     }
     if(reach<b.reach)ray35(end,end.clone().add(new V(0,.14,0)),w*3.6,6)
@@ -2829,11 +2914,18 @@ function detonate43(s,pos,primary=null){
 
 
 function manual19(id){
-const seq=arts[id][1],name=arts[id][0]+'<br>'+arms[id][5]
-return '<p style="color:#ffcf87">'+arms[id][0]+' · '+name+'</p><div style="font-size:13px;line-height:1.55">'+[...seq].map((k,j)=>j===0&&id===11?'Neutral · Light sweep / Heavy overhead slam':j===0&&greatBlade(id)?'Neutral · 360° sweep':j===2?(ranged22(id)?'Back · ':'Back · launch + ')+properties19[k]:['Neutral','Forward','Back','Left','Right','Low','Air'][j]+' · '+properties19[k]).join('<br>')+'</div>'}
+ const row=(label,text)=>'<div><span>'+label+'</span>'+text+'</div>'
+ const combo=beatsFor(id).map(a=>a[0]).join(' → ')
+ return '<article><header>'+art(arms[id][0])+arms[id][0]+'</header>'+row('Combo',combo)+row('Heavy',arts[id][0])+[...arts[id][1]].map((k,j)=>{
+ const move=j===0&&id===11?'Light sweep / Heavy overhead slam':j===0&&greatBlade(id)?'360° sweep':(j===2&&!ranged22(id)?'Launch + ':'')+properties19[k]
+ return row(['Neutral','Forward','Back','Left','Right','Low · '+keyName('Crouch'),'Air'][j],move)
+ }).join('')+'</article>'
+}
+function artMenu(){
+ panel('pause','<b>Weapon arts</b><div class="arts108">'+manual19(P.id)+(dual()?manual19(P.dualId):'')+'</div><button onclick="pause()">Back</button>')
+}
 
 
-function artMenu(){panel('pause','<b>Weapon arts</b><h2>Directional attacks</h2>'+mixInfo55()+manual19(P.id)+(dual()?manual19(P.dualId):'')+'<p>Melee back attacks launch. Follow with quick hits, then low or airborne to spike.<br>Neutral greatsword attacks sweep 360°. Attack three times while holding a direction or low stance. Left ends in a sweep, right in a rising cut, back launches and low spikes airborne enemies.</p><p>Ranged · Hold attack to fire along the camera heading. Hold guard and attack together. Release attack when the shot name appears for full power.<br>Melee · Tap for the light form. Hold and release for full power.<br>Neutral light follows your regular combo.</p><button onclick="pause()">Back</button>')}
 function shapeMotion(a,t){
 let k=a.input==='back'?'u':trait19(a.id,a.input),load=ease(t/(a.contact*.66)),release=ease((t-a.contact*.64)/(a.contact*.49)),fade=1-ease((t-.65)/.35),force=load*fade*(a.h>=0?1:.56)*(1+.045*Math.min(rank(arms[a.id][0])-1,8))
 let b=P.body,left=a.input==='left'?-1:a.input==='right'?1:a.beat===1?-1:1,s=left*force*(2*release-1),impact=release*force
@@ -3465,7 +3557,8 @@ if(bossOnly92(id)){
    tube(base,.169,length-.066,z,bore*1.14,.134)
    tube(lip,.169,length,z,bore*1.15,.027)
    tube(black,.169,length+.016,z,bore*.85,.013)
-   tube(jewel,.169,length+.025,z,bore*.4,.009)
+   const lens=tube(jewel,.169,length+.025,z,bore*.4,.009)
+   if(!z)g.emitter107=lens
   }
   if(plasma){
    for(let i=0;i<(coil?6:3);i++)tube(i%2?jewel:base,.169,.695+i*(coil?.086:.102),0,(coil?.208-i*.018:cannon?.19:.118),.055)
@@ -3653,7 +3746,7 @@ pos.lerp(target,blend);q.slerp(new T.Quaternion().setFromEuler(new T.Euler(tilt,
 return [pos,q]}
 const types55={F:'Fire',W:'Water',I:'Ice',N:'Nature',A:'Air',L:'Lightning',V:'Venom',D:'Demon',H:'Holy',R:'Arcane'}
 const recipes55=new Map()
-for(const line of ["FW|Boiler Break|Steam bursts outward, soaking and pushing the pack back.|wet push|plume","FI|Flash Thaw|Ice fractures into a puddle and exposes enemies.|melt expose|shard","FN|Wildfire Bloom|Burning brambles pin the pack and spread fire.|burn root spread|thorn","FA|Furnace Spiral|A fire tornado lifts burning enemies.|burn lift|spire","FL|Plasma Forge|Lightning leaps between burning targets.|burn chain|fork","FV|Blight Blast|Ignite a venom burst that poisons nearby enemies.|poison burn infect|nova","FD|Hellmouth|Flaming jaws steal life and burn victims.|burn drain|fang","FH|Solar Verdict|Sacred flame burns foes and shields you.|burn ward|wing","FR|Cinder Double|A second slash detonates the embers.|burn echo|mirror","WI|Winter Lock|A freezing tide traps soaked enemies in ice.|wet freeze|shard","WN|Springwell|A surge of roots snares foes and restores health.|wet root heal|thorn","WA|Riptide|A whirlpool pulls enemies in and soaks them.|wet pull|vortex","WL|Storm Circuit|Conduct electricity through water, stunning and chaining.|wet stun chain|fork","WV|Acid Rain|Toxic spray leaves a poisoned, slowing pool.|pool poison slow|plume","WD|Drowned Pact|Drag enemies inward and siphon their life.|wet pull drain|fang","WH|Baptism|Holy water purifies unholy enemies and heals you.|wet purify heal|wing","WR|Tidal Mirror|A returning wave drenches and strikes twice.|wet echo|mirror","IN|Briar Glacier|Frost thorns freeze enemies and recover stamina.|freeze stamina|thorn","IA|Whiteout|An icy gale scatters and slows the pack.|slow push|spire","IL|Thundercrack|Frozen targets shatter into electric arcs.|shatter chain|fork","IV|Cold Storage|Seal poison inside ice to extend its duration.|poison freeze preserve|shard","ID|Soul Chisel|Shatter frost and drain life from the cracks.|shatter drain|fang","IH|Crystal Aegis|Protect yourself with wings of freezing light.|freeze ward|wing","IR|Prism Split|Freeze targets before an echo breaks the ice.|freeze break|mirror","NA|Seed Cyclone|A rising spiral of leaves lifts foes and refills stamina.|lift stamina|spire","NL|Live Roots|Electric vines bind enemies and conduct lightning.|root chain|fork","NV|Nightshade|Thorns immobilize victims and spread poison.|root poison infect|thorn","ND|Bloodvine|Root enemies and siphon their life.|root drain|fang","NH|Eden Guard|Blooming wings restore life and stamina.|heal stamina ward|wing","NR|Briar Maze|Bind targets for a second spectral strike.|root echo|mirror","AL|Thunderhead Rush|A vortex launches enemies into chain lightning.|lift chain|vortex","AV|Miasma|A funnel pulls enemies into contagious poison.|pull poison infect|spire","AD|Shrieking Maw|A vacuum steals life and lifts enemies.|pull lift drain|fang","AH|Angelic Gale|Repel foes with a gust and grant a ward.|push ward|wing","AR|Reverse Current|A collapsing spiral pulls foes into an echo strike.|pull echo|vortex","LV|Nerve Shock|Toxic lightning poisons and paralyzes the pack.|poison stun|fork","LD|Soul Battery|Chain lightning drains life and restores stamina.|chain drain stamina|fang","LH|Judgment Bell|A radiant shock stuns enemies and grants a ward.|stun ward|nova","LR|Aftershock|Arc lightning strikes again after a delay.|chain echo|mirror","VD|Leech Swarm|Poisoned jaws spread venom and steal health.|poison infect drain|fang","VH|Antidote|Poison foes and turn their venom into healing.|poison heal ward|plume","VR|Plague Reflection|A venomous echo renews and prolongs poison.|poison preserve echo|mirror","DH|Eclipse|Opposing wings drain life and expose the pack.|drain expose ward|wing","DR|Abyssal Twin|Dark jaws sink in twice and steal life.|drain echo|fang","HR|Halo Fracture|A split halo exposes enemies for a second strike.|ward expose echo|nova"]){
+for(const line of ["FW|Boiler Break|Soak enemies and knock them back with steam.|wet push|plume","FI|Flash Thaw|Thaw foes in a puddle. They take 35% more damage.|melt expose|shard","FN|Wildfire Bloom|Root enemies and spread fire to nearby foes.|burn root spread|thorn","FA|Furnace Spiral|Launch enemies into the air and set them on fire.|burn lift|spire","FL|Plasma Forge|Burn enemies and chain lightning between them.|burn chain|fork","FV|Blight Blast|Burn and poison enemies. Poison spreads to nearby foes.|poison burn infect|nova","FD|Hellmouth|Burn enemies and steal HP from up to 3 targets.|burn drain|fang","FH|Solar Verdict|Burn enemies and briefly become invincible.|burn ward|wing","FR|Cinder Double|Burn enemies, then hit them again with Arcane damage.|burn echo|mirror","WI|Winter Lock|Soak enemies and freeze them in place.|wet freeze|shard","WN|Springwell|Soak and root enemies. Each target increases your healing.|wet root heal|thorn","WA|Riptide|Soak enemies and pull them together.|wet pull|vortex","WL|Storm Circuit|Soak and stun enemies, then chain lightning between them.|wet stun chain|fork","WV|Acid Rain|Poison and slow foes. Leave a puddle that soaks them.|pool poison slow|plume","WD|Drowned Pact|Pull enemies in, soak them and steal HP from up to 3.|wet pull drain|fang","WH|Baptism|Soak enemies and heal yourself. Deal 60% more damage to demons and wraiths.|wet purify heal|wing","WR|Tidal Mirror|Soak enemies, then hit them again with Arcane damage.|wet echo|mirror","IN|Briar Glacier|Freeze enemies and restore stamina.|freeze stamina|thorn","IA|Whiteout|Slow enemies and push them back.|slow push|spire","IL|Thundercrack|Shatter ice and chain lightning. Deal 32% more damage.|shatter chain|fork","IV|Cold Storage|Freeze and poison foes. Poison lasts 3 seconds longer.|poison freeze preserve|shard","ID|Soul Chisel|Shatter ice for 32% more damage. Steal HP from up to 3 foes.|shatter drain|fang","IH|Crystal Aegis|Freeze enemies and briefly become invincible.|freeze ward|wing","IR|Prism Split|Freeze enemies, then break the ice with an Arcane hit.|freeze break|mirror","NA|Seed Cyclone|Launch enemies into the air and restore stamina.|lift stamina|spire","NL|Live Roots|Root enemies and chain lightning between them.|root chain|fork","NV|Nightshade|Root and poison enemies. Poison spreads to nearby foes.|root poison infect|thorn","ND|Bloodvine|Root enemies and steal HP from up to 3 targets.|root drain|fang","NH|Eden Guard|Restore HP and stamina. Briefly become invincible.|heal stamina ward|wing","NR|Briar Maze|Root enemies, then hit them again with Arcane damage.|root echo|mirror","AL|Thunderhead Rush|Launch enemies and chain lightning between them.|lift chain|vortex","AV|Miasma|Pull enemies together and spread poison to nearby foes.|pull poison infect|spire","AD|Shrieking Maw|Pull enemies in, launch them and steal HP from up to 3.|pull lift drain|fang","AH|Angelic Gale|Knock enemies back and briefly become invincible.|push ward|wing","AR|Reverse Current|Pull enemies in, then hit them again with Arcane damage.|pull echo|vortex","LV|Nerve Shock|Poison and stun enemies.|poison stun|fork","LD|Soul Battery|Chain lightning, restore stamina and steal HP from up to 3 foes.|chain drain stamina|fang","LH|Judgment Bell|Stun enemies and briefly become invincible.|stun ward|nova","LR|Aftershock|Chain lightning, then strike again with Arcane damage.|chain echo|mirror","VD|Leech Swarm|Spread poison to nearby foes and steal HP from up to 3 targets.|poison infect drain|fang","VH|Antidote|Poison enemies, heal yourself and briefly become invincible.|poison heal ward|plume","VR|Plague Reflection|Poison enemies for 3 extra seconds, then land an Arcane hit.|poison preserve echo|mirror","DH|Eclipse|Steal HP and briefly become invincible. Foes take 35% more damage.|drain expose ward|wing","DR|Abyssal Twin|Steal HP from up to 3 foes, then strike again with Arcane damage.|drain echo|fang","HR|Halo Fracture|Gain brief invincibility. Foes take 35% more damage, then an Arcane hit.|ward expose echo|nova"]){
  const [key,name,desc,tags,shape]=line.split('|'),[x,y]=[...key].map(c=>types55[c])
  const spec={key,name,desc,tags:tags.split(' '),shape,x,y}
  recipes55.set(x+y,spec);recipes55.set(y+x,spec)
@@ -4402,6 +4495,15 @@ if(f===5){
 if(!tool.lastHand){tool.lastHand=hand.clone();tool.lastDir=orient.clone()}
 tool.lastHand.lerp(hand,lag);tool.lastDir.slerp(orient,lag)
 hand.copy(tool.lastHand);orient.copy(tool.lastDir)
+const beam=beams58[j]
+if(beam&&beam.tool===tool&&time<=beam.until&&!roll&&P.stun<=0){
+ const inv=P.body.getWorldQuaternion(new T.Quaternion()).invert()
+ const aim=beam.heavy?beam.angle:yaw
+ orient.setFromEuler(new T.Euler(pi/2,aim,0,"YXZ")).premultiply(inv)
+ hand.set(.56*side,0,.62).applyAxisAngle(groundAxis,aim).applyQuaternion(inv)
+ hand.y=1.36+.026*bob
+ tool.lastHand.copy(hand);tool.lastDir.copy(orient)
+}
 let inverse=arm.quaternion.clone().invert()
 tool.position.copy(hand).sub(arm.position).applyQuaternion(inverse)
 tool.quaternion.copy(inverse).multiply(orient)
@@ -4526,6 +4628,12 @@ box(body,hero?cloth:iron,0,1.72,0,.68,.22,.63)
 for(let a of [1,-1]){let arm=group(body,a*.48,1.54,0),leg=group(body,a*.19,.93,0);o.arms.push(arm);o.legs.push(leg)
 box(arm,iron,0,-.33,0,.22,.75,.25);mesh(arm,ball,col,0,-.04,0,.27,.29,.31);box(arm,col,0,-.49,0,.28,.3,.29)
 box(leg,iron,0,-.44,0,.24,.83,.26);box(leg,col,0,-.64,.04,.29,.4,.32);box(leg,iron,0,-.83,.08,.31,.19,.44)
+if(hero){
+ const [thigh,shin,boot]=leg.children
+ thigh.scale.y=.47;thigh.position.y=-.245
+ const knee=leg.knee109=group(leg,0,-.44,0)
+ leg.boot109=boot;knee.add(shin,boot);shin.position.y+=.44;boot.position.y+=.44
+}
 if(type>=3)mesh(body,gem,col,.3*a,2.21,0,.11,type>=7?.61:.33,.12).rotation.z=-a*.53
 if(type==1||type==5)box(body,iron,a*.4,1.64,-.24,.14,1.33,.16).rotation.z=-a*.57}
 if(hero){makeSleeves(o)
@@ -4913,12 +5021,14 @@ window.addEventListener('blur',close38)
 
 function panel(m,s){clock79(false);beams58=[];beamSound58(false);close38();capture(false);edge=0;parry=0;mode=m;balance29();keys={};if(P.halo22)P.halo22.visible=false;mouse=guard=false;charge=-1;queue=0;P.heavy=-1;menu.className=m=='title'?'':'dim';menu.innerHTML=m=='title'?s:'<section>'+s+'</section>';document.getElementById('open').style.display='none';if(document.pointerLockElement)document.exitPointerLock();arm51()}
 
-const actions={KeyC:'Low stance',KeyW:'Forward',KeyS:'Backward',KeyA:'Left',KeyD:'Right',ArrowLeft:'Turn left',ArrowRight:'Turn right',ShiftLeft:'Sprint',Jump:'Jump',Mouse0:'Attack',Block:'Block / parry',KeyQ:'Target lock',Tab:'Next target',KeyR:'Swap weapon',KeyF:'Flask',Mouse1:'Toggle cursor',KeyP:'Pause'}
-const defaults={...Object.fromEntries(Object.keys(actions).map(k=>[k,k])),Jump:'Space',Block:'Mouse2'}
-const slots=['Mouse0','ShiftLeft','Block','KeyQ','Jump','KeyF','KeyC','KeyR']
+const actions={Crouch:'Crouch',KeyW:'Forward',KeyS:'Backward',KeyA:'Left',KeyD:'Right',ArrowLeft:'Turn left',ArrowRight:'Turn right',ShiftLeft:'Sprint',Jump:'Jump',Mouse0:'Attack',Block:'Block / parry',KeyQ:'Target lock',Tab:'Next target',KeyR:'Swap weapon',KeyF:'Flask',Mouse1:'Toggle cursor',KeyP:'Pause'}
+const defaults={...Object.fromEntries(Object.keys(actions).map(k=>[k,k])),Jump:'Space',Block:'Mouse2',Crouch:'ControlLeft'}
+const slots=['Mouse0','ShiftLeft','Block','KeyQ','Jump','KeyF','Crouch','KeyR']
 let binds={...defaults},listening='',returnTo,saveOK=true
 try{
 let stored=JSON.parse(localStorage.dustKeys||'{}')
+// Preserve remapped stance keys and existing uses of Left Ctrl.
+if(!stored.Crouch&&stored.KeyC&&(stored.KeyC!=='KeyC'||Object.values(stored).includes('ControlLeft')))stored.Crouch=stored.KeyC
 let custom={}
 for(let action of Object.keys(actions)){
 let prior=action=='Jump'?'KeyE':action=='Block'?'ControlLeft':action
@@ -4931,7 +5041,7 @@ if(other)binds[other]=binds[k]
 binds[k]=code}
 }catch{saveOK=false}
 const resolve=code=>Object.keys(actions).find(k=>binds[k]===code)
-function keyName(k){let c=binds[k];return ({Mouse0:'LMB',Mouse1:'MMB',Mouse2:'RMB',ControlLeft:'Ctrl',ControlRight:'R Ctrl',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓'})[c]||c.replace(/^(Key|Digit)/,'').replace('Left',' L').replace('Right',' R')}
+function keyName(k){let c=binds[k];return ({Mouse0:'LMB',Mouse1:'MMB',Mouse2:'RMB',ControlLeft:'LCtrl',ControlRight:'R Ctrl',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓'})[c]||c.replace(/^(Key|Digit)/,'').replace('Left',' L').replace('Right',' R')}
 function saveKeys(){try{localStorage.dustKeys=JSON.stringify(binds)}catch{saveOK=false}}
 function settings(back=returnTo){
 returnTo=back;listening=''
@@ -7219,7 +7329,7 @@ return [Math.min(.96,b**.45*(.25+.59*v)),rare,epic,legend]}
 function makeSeal(q,door,X,Z,dx,dz,stone){
 let hidden=door.secret,root=group(ruins,X+dx*.65,0,Z+dz*.65)
 root.rotation.y=Math.atan2(dx,dz)
-let record={root,q,door,hidden,lift:door===bossRoom||(q.n+door.n)%3===0,parts:[],dx,dz,amount:0}
+let record={root,q,door,hidden,parts:[],dx,dz,amount:0}
 if(hidden){
 secretDoor=record
 let height=q.skin
@@ -7240,7 +7350,9 @@ for(let y of [.32,3,5.68])box(part,rock,side*1.8,y,0,3.52,.27,.69)
 box(part,bone,side*.1,3,0,.16,5.95,.66)
 mesh(part,gem,glow(door===bossRoom?red:ice),side*.45,3,-.38,.38,1.03,.15)
 }}
-if(q.shop){record.lift=true;arch49(record)}seals.push(record);return record}
+if(q.shop)arch49(record)
+else for(const part of record.parts)part.scale.y=Math.min(1,(q.skin-.13)/6)
+seals.push(record);return record}
 function tickSeals(dt){
 for(let s of seals){
 let target=s.q.shop?!!s.q.open:s.hidden?hiddenOpen:s.q===active?false:s.q.done||s.q.treasure||s.q.secret||s.door.n<s.q.n
@@ -7248,7 +7360,7 @@ let old=s.amount
 s.amount=clamp(old+dt*(target?.83:-1.95),0,1)
 let f=ease(s.amount)
 if(s.hidden)s.root.position.y=-f*(s.q.skin+1)
-else s.parts.forEach((m,i)=>s.lift?m.position.y=6.25*f:m.position.x=(i?1:-1)*3.95*f)
+else s.parts.forEach((m,i)=>{m.position.x=(i?1:-1)*(s.q.shop?4.45:3.8)*f;m.visible=s.amount<1})
 if(old==0&&s.amount>0&&s.q===where){shake=.09;cue29('impact',.38,.58)}
 }}
 // Intersect the attack segment with the exposed face, just ahead of the solid collider.
@@ -7293,7 +7405,7 @@ if(shop49&&!shop49.block.off){
  if(Math.abs(v.x*f.z-v.z*f.x)<4.2&&d<.85&&d>-4)p.addScaledVector(f,.85-d)
 }
 for(let s of seals){
-if(s.amount>(s.lift?.49:.44)||s.q!==where)continue
+if(s.amount>(s.q.shop?.49:.44)||s.q!==where)continue
 let x=p.x-s.root.position.x,z=p.z-s.root.position.z,dist=x*s.dx+z*s.dz
 if(Math.abs(x*s.dz-z*s.dx)<4.2&&dist>-.82&&dist<2.8){p.x-=s.dx*(dist+.82);p.z-=s.dz*(dist+.82)}
 }}
@@ -8605,8 +8717,10 @@ function arch49(rec){
   bar(s*1.32,4.99,s*.81,5.42,.363,.091,.1,sun)
   bar(s*.13,1.33,s*.88,.45,.349,.07,.129,metal)
  }
- b(0,.16,.32,7.13,.31,.23,black)
- b(0,.26,.47,7.16,.085,.064,sun)
+ for(const sign of [-1,1]){
+ b(sign*1.7825,.16,.32,3.565,.31,.23,black)
+ b(sign*1.79,.26,.47,3.58,.085,.064,sun)
+ }
  for(let i=0;i<24;i++){
   const a=i*pi/24,h=(i+1)*pi/24
   for(const [rx,ry,z,w,c] of [[3.48,2.47,.35,.34,black],[3.49,2.49,.548,.086,sun],[3.25,2.28,.442,.081,metal]]){
@@ -8616,8 +8730,11 @@ function arch49(rec){
  }
  for(let j=0;j<3;j++)b(0,5.42,.57+j*.084,.81-j*.19,.81-j*.19,.105,[black,sun,black][j],.785)
  mesh(leaf,gem,teal,0,5.42,.826,.17,.315,.107)
- // Batch the fitted trim, which always moves as one piece.
- for(const parent of [root,leaf]){
+ // Keep the central lock intact on the left leaf. Recess the trim inside the wall.
+ const right=rec.parts[1]
+ for(const m of [...leaf.children])if(m.position.x>.001)right.add(m)
+ leaf.scale.z=right.scale.z=.71
+ for(const parent of [root,leaf,right]){
   const groups=new Map()
   for(const m of parent.children)if(m.isMesh){
    const key=m.geometry.id+'-'+m.material.id
@@ -9967,6 +10084,7 @@ if(!clipCrowd.intersectsSphere(crowdSphere))continue
 drawRig50(o)
 }
 for(let list of [shots,drops])for(let o of list)if(o.batched){if(o.touched&&!o.payload&&!o.kind23&&o.ringKind!=="earth")visual23(o,0);
+ if(o.emitter107){pulse107(o);continue}
  if(o.billboard83&&o.root.children.length===1&&o.sprite23===o.root.children[0]){
   const m=o.sprite23;m.matrixWorld.setPosition(o.root.position);part83(m);continue
  }
@@ -10309,7 +10427,39 @@ function finish(win){const practice=!!dev96.original;resetDev96();panel('end',`<
 function home(){resetDev96();sky.material=oldSky27;hemi27.color.set(0xffefdd);hemi27.groundColor.set(0xad7874);hemi27.intensity=1.38;for(let l of lamps27)l.intensity=0;sun.intensity=2.35;P.canGrow=false;sky.material.uniforms.horizon.value.set(1,.75,.5);backdrop.forEach(o=>o.visible=true);sky.position.set(0,0,0);gate.position.set(0,0,-17);gate.visible=true;sun.color.set(0xffdea9);sun.position.set(-16,23,-9);sun.target.position.set(0,0,0);sun.target.updateMatrixWorld();S.fog.color.set(0xf6aa77);S.fog.density=.027;ruins.visible=false;for(let a of [...E,...shots,...effects,...drops])a.root.removeFromParent();satellite.visible=false;P.p.set(0,0,7);P.legs.forEach(l=>l.rotation.x=0);P.arms.forEach(a=>a.rotation.set(0,0,0));rest(P);P.body.rotation.set(0,0,0);equip(P,choice);showTitle()}
 function travel(){reward('Gate tribute',()=>{depth++;stage=stages33[slot64()];rollCredit++
 panel('route','<b>Depth '+(depth+1)+'</b><h2>'+region33()+'</h2><button onclick="route=0;heal++;enter()">Well path &nbsp; / &nbsp; +1 flask</button><button onclick="route=1;P.power+=.12;enter()">War path &nbsp; / &nbsp; +12% damage</button>')})}
-function pause(){const foe=E.find(e=>e.type===8&&e.hp>0);panel('pause',`<b>Run ${seed} / Level ${lv}</b>${foe?'<p><b>'+foe.style68+' · '+foe.title68+'</b><br>'+(foe.tip68||styles68[foe.bossId][4])+'</p>':''}<h2>${arms[P.id][0]} · ${elements44[P.id]} · Lv ${rank(arms[P.id][0])}</h2><p>${arms[P.id][5]} · ${Math.round(dmg()*scale47(P.id)*wpower(arms[P.id][0])*100)}% power<br>Stamina · Light ${fmt(cost25(P.id,-1))} · Heavy ${fmt(cost25(P.id,1))}<br>${dual()?pairName()[0]:"Reserve"} — ${arms[P.spare]?.[0]||'empty'}<br></p>${mixInfo55()}${weaponSlots38()}${attributes()}<div class=pack>${[...bag].filter(Boolean).map(n=>inventory38(n)).join('')}</div><p>${(dual()?pairName().slice(1,4):beatsFor(P.id).map(a=>a[0])).join('  →  ')} · Heavy — ${dual()?pairName()[4]:arts[P.id][0]}</p><div><button onclick="table44()">Elements</button><button onclick="artMenu()">Weapon arts</button>${pairMenu()}<button class=primary onclick="play()">Resume</button><button onclick="sheet()">Character stats</button><button onclick="guide('pause')">Field manual</button><button onclick="settings(pause)">Key bindings</button><button onclick="audioMenu29(pause)">Audio</button><button onclick="home()">End run</button></div>${tools96()}`);list97()}
+function pause(){
+ const foe=E.find(e=>e.type===8&&e.hp>0),items=bag.filter(Boolean),name=arms[P.id][0]
+ const moves=dual()?pairName().slice(1,4):beatsFor(P.id).map(a=>a[0])
+ const previous=mode==='pause'?menu.querySelector('.pack')?.scrollTop:0
+ panel('pause',`<div id="pause108">
+ <nav><button class=primary onclick="play()">Resume</button><button onclick="sheet()">Character stats</button><button onclick="artMenu()">Weapon arts</button><button onclick="table44()">Elements</button><button onclick="guide('pause')">Field manual</button><button onclick="settings(pause)">Key bindings</button><button onclick="audioMenu29(pause)">Audio</button><button onclick="home()">End run</button></nav> <div class="wallet108">
+ <span style="color:#93e4ca"><svg viewBox="0 0 16 16"><path d="M6 1h4v4h4v4h-4v4H6V9H2V5h4z"/><path fill="#fff" d="M7 4h2v6H7zM5 6h6v2H5z"/></svg>Level ${lv}</span>
+ ${[['Gold',Math.floor(coins),'#ffcf5c'],['Silver',Math.floor(purse.silver),'#d0d7e0']].map(([label,value,color])=>`<span style="color:${color}"><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z"/><path fill="#0005" d="M5 4h6v8H5z"/><path fill="#fff9" d="M4 3h6v1H5v5H3V5h1zM7 5h2v6H7z"/></svg>${label} ${value}</span>`).join('')}
+ <span style="color:#ffe097"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 4h5v2h1v1h8v5h-2v-2h-2v2h-2V9H8v1H7v2H2v-2H0V6h2zM3 6v4h3V6z"/></svg>Keys ${brass49}</span>
+ </div>
+
+ <div class="body108">
+ <div class="gear108">
+ ${weaponSlots38()}
+ <div class="detail108">
+ <div class="title108"><strong style="color:${tints[gradeOf(P.id)]}">${name}</strong> ${elements44[P.id]} · Lv ${rank(name)} <span>${Math.round(dmg()*scale47(P.id)*wpower(name)*100)}% power</span></div>
+ <div>${arms[P.id][5]}</div>
+ <div class="meta108">Stamina · Light ${fmt(cost25(P.id,-1))} · Heavy ${fmt(cost25(P.id,1))}</div>
+ <div>${dual()?pairName()[0]:weaponType65(P.id)} · ${moves.join(' → ')} · Heavy — ${dual()?pairName()[4]:arts[P.id][0]}</div>
+ ${mixInfo55().replace('<br>',' — ')}
+ </div></div>
+ ${foe?'<div class="boss108"><b>'+foe.style68+' · '+foe.title68+'</b> &nbsp; '+(foe.tip68||styles68[foe.bossId][4])+'</div>':''}
+ <div class="lower108">
+ <div><header>Items <span>${items.length}</span></header><div class="pack" tabindex="0" aria-label="Items">${items.map(n=>inventory38(n).replace(' · Lv ','<small>Lv ').replace('</span>','</small></span>')).join('')||'<div class="empty108">No relics collected yet.</div>'}</div></div>
+ <div><header>Stats</header>${attributes().replaceAll('<br>','').replaceAll('</span> · <span','</span><span')}</div>
+ </div>
+ <div class="foot108"><span>Run ${seed}</span>${tools96()}</div></div></div>`)
+ list97()
+ menu.querySelector('.pack').scrollTop=previous||0
+}
+
+
+
 
 function near(p=P.p,list=E,ignore){let best=Infinity,out;for(let e of list){let d=(p.x-e.p.x)**2+(p.z-e.p.z)**2;if(d<best&&e.hp>0&&!ignore?.has(e)){best=d;out=e}}return out}
 function cost25(id,h){if(dual()&&gun52(P.id)&&id===P.id)return (h>=0?stamina.heavy*(1-stats.thrift51):stamina.light)*.35*(arms[id][4]+arms[P.dualId][4])*stats.eff;return (h>=0?stamina.heavy*(1-stats.thrift51):stamina.light)*arms[id][4]*stats.eff*(ranged22(id)?.5:1)}
@@ -10364,10 +10514,11 @@ function beginRoll(){
 if(P.rollDelay>0){if(P.rollDelay<=.105)P.buffer68=.115;return}
 if(P.roll<=0&&P.stun<=0&&spend(stats.dodge)){P.buffer68=0;P.perfect68=false;P.air39=null;P.rollDelay=.61;queue=0;parry=0;P.roll=.36;if(B.dash)refill(magnitude('dash'));P.inv=Math.max(P.inv,.5);P.evade=.5;P.vec=movement();if(!P.vec.lengthSq())P.vec=dir(yaw);P.attack=null;P.heavy=-1;charge=-1;trigger('roll');if(B.echo)fx(P.p,ice,3,.65,'mine','echo');cue29('roll32',.43,1,.11,.42)}
 }
-function intent(){return keys.KeyC?'low':keys.KeyS?'back':keys.KeyW?'drive':keys.KeyA?'left':keys.KeyD?'right':P.p.y>.2?'air':''}
+function crouching109(){return keys.Crouch&&!dev96.ghost&&P.p.y<=.08&&P.vy<=0&&P.roll<=0&&!P.shove40&&P.stun<=0}
+function intent(){return crouching109()?'low':keys.KeyS?'back':keys.KeyW?'drive':keys.KeyA?'left':keys.KeyD?'right':P.p.y>.2?'air':''}
 const specialsMap={low:['ankle sweep','earth split'],back:['retreat cut','reverse vault'],drive:['rush','breaker'],left:['left hook','left cyclone'],right:['right hook','right cyclone'],air:['sky cut','plunge']}
 function ranged22(id=P.id){return family(id)===6||family(id)===8}
-function shotInput(){return keys.KeyS?'back':P.p.y>.08||P.vy>0?'air':intent()}
+function shotInput(){return crouching109()?'low':keys.KeyS?'back':P.p.y>.08||P.vy>0?'air':intent()}
 function primeShot(h){
 P.heavy=h;P.input=shotInput();queue=.48
 }
@@ -10705,12 +10856,12 @@ function react45(o,type,combo,raw,hop){
 
 
 function table44(){
- panel('sheet','<h2 style="margin:0">Elemental matchups</h2><p style="margin:10px 0">Holy / Water ×2.5 vs demons, undead and Hell natives. Physical ×1.<br><span style="color:#fff">White ×1</span> · <span style="color:#ffdf38">Yellow critical hits keep their matchup bonus or penalty</span></p><table style="margin:auto;text-align:left;border-spacing:2px 0;line-height:1.32;width:min(620px,100%);font-size:15px"><tr><th>Enemy</th><th style="color:#62ff76">Weak ×2</th><th style="color:#aaa">Resists ×0.5</th></tr>'+Object.entries(chart44).map(([key,[weak,res]])=>'<tr><td>'+key+'</td><td style="color:#62ff76">'+weak.replaceAll(' ', ' / ')+(key==='Demon'?' ×2.5':'')+'</td><td style="color:#bbb">'+res.replaceAll(' ', ' / ')+'</td></tr>').join('')+'</table><button onclick="reactions45()">Reactions</button><button onclick="pause()">Return</button>')
+ panel('sheet','<h2 style="margin:0">Elemental matchups</h2><p style="margin:10px 0">Holy / Water ×2.5 vs demons, undead and Hell natives. Physical ×1.<br><span style="color:#fff">White ×1</span> · <span style="color:#ffdf38">Yellow critical hits keep their matchup bonus or penalty</span></p><table style="margin:auto;text-align:left;border-spacing:2px 0;line-height:1.32;width:min(620px,100%);font-size:15px"><tr><th>Enemy</th><th style="color:#ff5353">Weak ×2</th><th style="color:#aaa">Resists ×0.5</th></tr>'+Object.entries(chart44).map(([key,[weak,res]])=>'<tr><td>'+key+'</td><td style="color:#ff5353">'+weak.replaceAll(' ', ' / ')+(key==='Demon'?' ×2.5':'')+'</td><td style="color:#bbb">'+res.replaceAll(' ', ' / ')+'</td></tr>').join('')+'</table><button onclick="reactions45()">Reactions</button><button onclick="pause()">Return</button>')
 }
 let labelsEpoch77=0
 function tally22(e,d,tier,factor=1){
  if(!(d>0))return
- const color=tier?'#ffdf38':factor>=2?'#62ff76':factor<1?'#a1a1a1':'#ffffff'
+ const color=tier?'#ffdf38':factor>=2?'#ff5353':factor<1?'#a1a1a1':'#ffffff'
  const slots=e.numbers44??={}
  let l=slots[color]
  if(!l||l.t<.53||l.list77!==labelsEpoch77){
@@ -11129,7 +11280,7 @@ for(let j=0;j<n;j++){
 const outer=h&&id===68&&Math.abs(j-(n-1)*.5)>.5
 shoot(P,a.angle+(j-(n-1)/2)*(outer?Math.max(.18,spread):spread),d*scale*(outer?.58:1),seek||staff&&level>=2&&j==n-1)
 let q=shots.at(-1)
-q.airHeight=P.p.y;q.attack20={ranged:true,input:a.input,serial:a.serial,h:a.h};q.art=a.h>=0||a.input?trait19(a.id,a.input):null;q.heavy=h;q.lv=level
+q.hand107=a.off52?1:0;q.airHeight=P.p.y;q.attack20={ranged:true,input:a.input,serial:a.serial,h:a.h};q.art=a.h>=0||a.input?trait19(a.id,a.input):null;q.heavy=h;q.lv=level
 if(id==16&&h)q.left++
 if(id==64||id==72)q.pierce=id==64?2:5
 if(a.id===188)q.flavor25='water';if(a.id==97)q.pierce=0;if(a.id===67){q.source=67;q.root.position.y+=(j%3-1)*.084}if(id==72||id==71)q.curve=(j%2?1:-1)*(id==72?.32:.57)
@@ -11242,7 +11393,7 @@ o.legs[i].rotation.x=d*(.38*load-.48*hit)
 let tool=o.tools[i];if(tool){tool.rotation.z=d*(-.53+.5*power);tool.rotation.x=family(o.id)==6?pi/2-arm.rotation.x: .27-arm.rotation.x+(smash?-.78*load+1.92*hit:jab?1.47*power:1.17*power)}
 }}
 function rest(o){
-o.body.position.z=0;o.body.rotation.y=0;if(o===P)o.body.rotation.z=0;for(let leg of o.legs){if(leg.rotation.y||leg.rotation.z)leg.rotation.set(leg.rotation.x,0,0);leg.position.y=.93}
+o.body.position.z=0;o.body.rotation.y=0;if(o===P)o.body.rotation.z=0;for(let leg of o.legs){if(leg.rotation.y||leg.rotation.z)leg.rotation.set(leg.rotation.x,0,0);leg.position.y=.93;if(leg.knee109){leg.knee109.rotation.x=0;leg.boot109.rotation.x=0}}
 if(o===P)for(let g of o.tools)g.position.set(0,-.52,.02)
 o.tools.forEach((g,i)=>g.rotation.set(family(o.id)==6?pi/2:.27,0,i?.53:-.53))
 o.arms.forEach((g,i)=>g.rotation.set(-.32,0,i?-.13:.13))
@@ -11326,13 +11477,13 @@ if(!dev96.ghost&&(P.buffer68>0||keys.repeatRoll&&keys.Jump)&&keys.Block&&P.rollD
 counter-=dt;if(!(P.forwardChain74&&charge>=0&&charge<1&&(intent()==='drive'||forms75[intent()])&&!ranged22()))chain-=dt;parry-=dt
 if(lock&&lock.hp<=0)lock=null
 if(lock)yaw=angle(lock.p.clone().sub(P.p));else yaw+=dt*3.3*((document.pointerLockElement?0:edge)+!!keys.ArrowLeft-!!keys.ArrowRight)
-let v=P.shove40?new V():movement(),run=!!(keys.ShiftLeft&&P.roll<=0&&P.stun<=0&&v.lengthSq()&&!P.attack&&(dev96.ghost||B.reed||spend(stamina.sprint*dt)))
+let v=P.shove40?new V():movement(),run=!!(keys.ShiftLeft&&!crouching109()&&P.roll<=0&&P.stun<=0&&v.lengthSq()&&!P.attack&&(dev96.ghost||B.reed||spend(stamina.sprint*dt)))
 keys.sprinting63=run
 if(run)parry=0
 if(P.delay<=0)P.st=Math.min(P.cap,P.st+stats.regen*dt)
 const oldX32=P.p.x,oldZ32=P.p.z,air32=P.p.y>0;const gravity42=22*motion42.jumpTempo**2;if(dev96.ghost){
  P.air39=P.shove40=null;P.vy=0
- P.p.y=clamp(P.p.y+dt*(run||keys.ShiftLeft?32:12)*(+!!keys.Jump-!!keys.KeyC),0,120)
+ P.p.y=clamp(P.p.y+dt*(run||keys.ShiftLeft?32:12)*(+!!keys.Jump-!!keys.Crouch),0,120)
 }else{P.p.y+=(P.vy-.5*gravity42*dt)*dt;P.vy-=gravity42*dt}let impact32=-P.vy,landed32=air32&&P.p.y<=0;if(!dev96.ghost&&P.p.y<=0){if(P.jumps>1)blast(P.p,4,magnitude('jump')||26,true);P.vy=P.p.y=P.jumps=0;P.air39=null}
 if(P.air39)steer39(v,dt)
 if(!P.shove40)held22();if(charge>=0&&P.roll<=0){const gain43=dt*(ranged22()?1/chargeTime43(P.id):stats.charge);if(charge<1&&charge+gain43>=1)cue29('magic',.23,1.52,.2,.22);charge=Math.min(1,charge+gain43)}
@@ -11349,7 +11500,7 @@ if(P.shove40)moveShove40(dt)
 else if(P.roll>0)P.p.addScaledVector(P.vec,dt*(B.dash?20.8:16))
 else if(P.stun<=0){
 if(P.air39)P.p.addScaledVector(P.air39,dt)
-else P.p.addScaledVector(v,dt*(dev96.ghost?(run?34:12):P.attack&&ranged22()?motion42.walk*stats.walk:P.attack?.input==='back'&&keys.KeyS?0:P.attack?motion42.attack:run?motion42.sprint*stats.sprint*stats.walk:guarding63()?motion42.guard*stats.walk:motion42.walk*stats.walk))
+else P.p.addScaledVector(v,dt*(dev96.ghost?(run?34:12):crouching109()&&!P.attack?motion42.walk*stats.walk*.65:P.attack&&ranged22()?motion42.walk*stats.walk:P.attack?.input==='back'&&keys.KeyS?0:P.attack?motion42.attack:run?motion42.sprint*stats.sprint*stats.walk:guarding63()?motion42.guard*stats.walk:motion42.walk*stats.walk))
 if(!P.attack&&queue>0&&charge<0&&(!keys.Block||P.heavy<0||ranged22())){
 let h=P.heavy??-1,input=P.input
 if(spend(cost25(P.id,h))){
@@ -11420,6 +11571,19 @@ animateAttack(m,phase,a?.h>=0)
 if(wheel20(a))spinPose20(a,f)
 else if(a&&!cairn76(a)&&!a.drive74&&!throwing(a.id)&&P.roll<=0&&(a.h>=0||a.input))shapeMotion(a,f);if(!cairn76(a)&&(!a?.drive74||P.roll>0))accent21(a,f,moving,stride,run);P.cape.rotation.x+= (clamp(P.capeTarget,.14,1.02)-P.cape.rotation.x)*(1-Math.exp(-dt*15))
 if(a&&a.h>=0&&P.roll<=0&&bossOnly92(a.id))trophyPose93(a,f)
+// Bend the thighs forward and fold the shins back, keeping boots near the floor.
+const down109=crouching109()&&(!a||ranged22())
+P.bend109=(P.bend109||0)+((down109?1:0)-(P.bend109||0))*(1-Math.exp(-dt*21))
+if(down109){
+ P.body.position.y-=.328
+ P.body.rotation.x+=.15
+ P.body.position.z-=.19
+ for(const [i,leg] of P.legs.entries()){
+  leg.rotation.x=leg.rotation.x*.37-.91+(i?-.15:.15)
+  leg.rotation.z+=(i?-1:1)*.11
+ }
+}
+for(const [i,leg] of P.legs.entries()){leg.knee109.rotation.x=1.68*P.bend109;leg.boot109.rotation.x=-(i?.77:1.07)*P.bend109}
 blendPose(P,dt,P.roll>0?55:32);settleGrip(dt,a,f,moving);wake21(a,f);chargeFX22()
 }
 function animateAttack(m,t,heavy){
@@ -13837,7 +14001,7 @@ icon(a+11,b+6,[0,2,3,4,5,6,1,8][i]);txt(key,a+23,b+44,'#fff1c6',Math.min(12,70/k
 if(dev96.original)txt('PRACTICE · SAVING OFF',W/2,b-49,'#ffce7b',13);meter(left+1,b-16,382,6,Math.min(1,xp/need()),'#ffd785','#98632a')
 for(let j=1,n=Math.min(64,need());j<n;j++)rect(left+j*382/n,b-16,2,6,'#281607')
 if(guarding63()&&hover<0)txt(keys.repeatRoll?'DODGE   /   '+keyName('Mouse0')+' LIGHT STRIKE':ranged22()?'GUARD   /   '+keyName('Jump')+' DODGE   /   HOLD '+keyName('Mouse0')+' TO CHARGE':'GUARD   /   '+keyName('Jump')+' DODGE   /   '+keyName('Mouse0')+' LIGHT STRIKE',W/2,b-29,'#aaffdf',15)
-if(hover>=0)txt([ranged22()?'Hold for sustained fire · Guard + hold to charge':'Tap to attack · Hold for power','Sprint','Block / Parry + '+keyName('Jump')+' to dodge','Target lock','Jump • hold '+keyName('Block')+' to dodge','Drink flask','Low stance','Swap weapon'][hover],W/2,b-26,'#ffe499',17)
+if(hover>=0)txt([ranged22()?'Hold for sustained fire · Guard + hold to charge':'Tap to attack · Hold for power','Sprint','Block / Parry + '+keyName('Jump')+' to dodge','Target lock','Jump • hold '+keyName('Block')+' to dodge','Drink flask','Crouch','Swap weapon'][hover],W/2,b-26,'#ffe499',17)
 if(splash&&splash.until>time){let {img,name,until}=splash;U.save();U.globalAlpha=Math.min(1,(until-time)*2);U.imageSmoothingEnabled=false;let x=18,y=85+Math.max(0,until-time-2)*80;frameBox(x,y,150,152);if(img.complete&&img.naturalWidth)U.drawImage(img,x+16,y+6,118,118);txt(name+' +'+rank(name),x+75,y+137,'#ffe0a3',14);U.restore()}
 }
 const sparkPoint86=new V()
