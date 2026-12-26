@@ -2829,7 +2829,7 @@ function detonate43(s,pos,primary=null){
 
 
 function manual19(id){
-let [name,seq]=arts[id];if(id===105)name='Pillar of Light · '+rank(arms[id][0])+' falling sword(s)';if(ranged22(id))name=explain43(id);if(id===11)name='Overhead slam';else if(greatBlade(id))name='Whirlwind · '+(wheelTypes[id]||'steel');if(art54(id))name+='<br>Full charge · '+art54(id)[0]+'<br>'+art54(id)[1]+' Art grows at levels 3, 5 and 8.'
+const seq=arts[id][1],name=arts[id][0]+'<br>'+arms[id][5]
 return '<p style="color:#ffcf87">'+arms[id][0]+' · '+name+'</p><div style="font-size:13px;line-height:1.55">'+[...seq].map((k,j)=>j===0&&id===11?'Neutral · Light sweep / Heavy overhead slam':j===0&&greatBlade(id)?'Neutral · 360° sweep':j===2?(ranged22(id)?'Back · ':'Back · launch + ')+properties19[k]:['Neutral','Forward','Back','Left','Right','Low','Air'][j]+' · '+properties19[k]).join('<br>')+'</div>'}
 
 
@@ -4799,7 +4799,7 @@ function details38(n){
  if(id>=0){
   const w=arms[id],power=wpower(n)
   sub=(id===P.id?'Equipped':dual()?'Off hand':'Reserve')+' · '+w[6]+' · '+elements44[id]
-  desc=w[5];if(art54(id)){const [skill,text]=art54(id);desc+=' · '+skill+' · '+text;rows.push(['Full charge',skill],['Art stage',1+tier54(lv)+' / 4'])}if(id===105)rows.push(['Falling swords',lv],['Last impact',fmt(3+2.5*(lv-1))+' m']);if(ranged22(id)){desc+=' · Full charge · '+(powerType52(id)||payloads43[id]?explain43(id):chargeName43(id));rows.push(['Charge time',chargeTime43(id).toFixed(2)+' s'],['Full charge',mult(power43(id,1))])}
+  desc=w[5];if(art54(id)){const [skill]=art54(id);rows.push(['Full charge',skill],['Art stage',1+tier54(lv)+' / 4'])}if(id===105)rows.push(['Falling swords',lv],['Last impact',fmt(3+2.5*(lv-1))+' m']);if(ranged22(id)){rows.push(['Charge time',chargeTime43(id).toFixed(2)+' s'],['Full charge',mult(power43(id,1))])}
   if((id===P.id||id===P.dualId)&&mix55())desc+=' · Paired full charge · '+mix55().name+' · '+mix55().desc;rows.push(['Weapon type',weaponType65(id)],['Scales with',labels6[school47(id)]],[labels6[school47(id)]+' · '+attributes47[school47(id)]+' AP',ap47(school47(id))],['Attack damage',fmt(w[1]*power*scale47(id))],['Weapon power',pct(power)],['Stamina · Light / Heavy',fmt(cost25(id,-1))+' / '+fmt(cost25(id,1))])
   if(lv>1)rows.push(['Heavy bonus',pct(.037*Math.min(8,lv-1))])
   extra=ascension(id,lv)
@@ -6339,7 +6339,7 @@ if(!k){
 let old=wpower(n);wpNew=old+weaponGain[tier];if(id===105)line('Falling swords',lv0,lv0+1)
 line(attributes47[school47(id)]+' damage',fmt(arms[id][1]*scale47(id)*old),fmt(arms[id][1]*scale47(id)*wpNew))
 line('Weapon power',pct(old),pct(wpNew));if(lv0>0&&lv0<9)line('Heavy bonus',pct(.037*(lv0-1)),pct(.037*lv0));let gate=[2,3,5].indexOf(lv0+1);if(gate>=0)line('Evolve','Lv '+(lv0+1),growth(id)[gate])
-info='Scales with '+labels6[school47(id)]+' · '+(id===P.id?'Active weapon':id===P.spare?'Reserve • stays in reserve':'Equip')+' · '+(gate>=0?'Evolve · '+growth(id)[gate]:arms[id][5])
+info=arms[id][5]
 }else if(u?.event==='infusion'){
  const type=k.slice(6)
  line(type+' bonus',pct(strength47(power)),pct(strength47(power+f)))
@@ -13958,6 +13958,239 @@ function follow31(dt,arm,tilt){
  C.lookAt(focus)
 }
 
+
+// Neutral heavy attacks. The directional move list stays in Weapon Arts.
+const heavy105=[
+ "Strike twice in quick succession. Combo finishers fire a wave.",
+ "Cleave all around you and smash the ground ahead.",
+ "Steal HP and prime a critical hit. Backstabs deal triple damage.",
+ "Expose foes in a line. Hit several to recover 10 stamina.",
+ "Follow the first hit with two delayed axe cuts.",
+ "Break enemy guard with a flurry of shockwaves.",
+ "Fire a charged shot that triggers three plasma blasts in a line.",
+ "Slam the ground around you. At level 3, pillars erupt ahead.",
+ "Launch a volley that triggers four orbiting star strikes.",
+ "Hook enemies and pull them closer.",
+ "Repeat the slash after a delay. Finishers strike twice.",
+ "Slam overhead and stagger nearby enemies.",
+ "Slip behind a nearby foe and regain 6 stamina. Finishers restore 8.",
+ "Stun enemies near the spear tip for 0.6 seconds.",
+ "Follow up with two axe cuts. Finishers restore 5 stamina.",
+ "Ignite nearby foes and unleash a flurry of punches.",
+ "Fire a bouncing bolt that splits into stunning bursts.",
+ "Slam the ground twice more. Finishers blast nearby enemies.",
+ "Heal and fire a shot that pulses fire four times.",
+ "Pull enemies in with a second sweep. Finishers pull again.",
+ "Regain 12 extra stamina. Every cut restores 3.",
+ "Spin through enemies and plant a delayed blast.",
+ "Steal HP on hit. The third stab fires five shots.",
+ "Expose and slow enemies in a line. Every stab fires a thorn.",
+ "Spin through nearby enemies and cut twice more.",
+ "Gain brief invulnerability while punching. Finishers also protect you.",
+ "Blast both flanks. Every shot adds two side shots.",
+ "Pull enemies in and slam them with two aftershocks.",
+ "Fire four orbiting poison strikes. Finishers add three homing shots.",
+ "Drain 7 HP and pull nearby enemies in with a second sweep.",
+ "Spin through enemies. Every cut fires three projectiles.",
+ "Spin through enemies and send three blasts forward.",
+ "Step behind a foe and prime a critical hit. Finishers prime one too.",
+ "Stun and chill enemies around the spear tip.",
+ "Strike twice more. Finishers hit all nearby enemies.",
+ "Punch in bursts and fire five bolts.",
+ "Trigger four shock pulses. Shots bounce twice more.",
+ "Slam twice more and burn nearby enemies.",
+ "Drop four mines and call down five star strikes.",
+ "Heal and sweep again. Finishers drain 14 HP and restore 25 stamina.",
+ "Send five blasts forward.",
+ "Spin through foes. Finishers drop eight bombs.",
+ "Launch nine homing daggers. Backstabs deal triple damage.",
+ "Chill, stun and blast a wide area ahead.",
+ "Cut twice. Each swing fires nine blades.",
+ "Punch in bursts. Finishers pull foes into an explosion.",
+ "Rain holy swords. Each shot also fires seven rays.",
+ "Ignite foes and drop seven bombs.",
+ "Collapse orbiting crystals. Each cast adds six homing stars.",
+ "Guard and sweep twice. Finishers drain HP and protect you.",
+ "Ignite the room. Each cut fires five flares.",
+ "Split the ground in three lanes and raise stone pillars.",
+ "Slip behind a foe. Finishers stun the room and prime a crit.",
+ "Fire 13 bolts along a line of blasts. Finishers fire bolts too.",
+ "Detonate twin blasts and scatter 24 blades on every swing.",
+ "Pull the room inward, stun enemies and detonate the center.",
+ "Call down five strikes and fire 14 homing shots. Shots ricochet.",
+ "Drop 15 bombs and trigger four aftershocks. Every hit blasts the room.",
+ "Collapse orbiting crystals. Heavy attacks and finishers fire 22 homing stars.",
+ "Stun the room, drain 32 HP and regain 80 stamina.",
+ "Smash the ground and send two blasts ahead.",
+ "Cleave twice. Finishers drain 9 HP and strike nearby foes.",
+ "Slam the ground and hit nearby enemies with a second blast.",
+ "Plant a delayed blast. Finishers pull enemies in and ignite them.",
+ "Stun enemies in a line of three blasts. Bolts pierce two extra foes.",
+ "Fire seeking bolts that burst into poison on both sides.",
+ "Blast wounded targets for extra damage. Every third shot fires twice.",
+ "Fire nine pellets and a spreading fire blast. Light shots fire five.",
+ "Burst on impact and freeze nearby foes. Shards slow on hit.",
+ "Release four poison pulses. Finishers unleash a bee swarm.",
+ "Plant mines and snare enemies in a line.",
+ "Send a wide stream of water. Finishers crush foes with a wave.",
+ "Collapse orbiting crystals. Hold fire to channel a piercing laser.",
+ "Collapse orbiting crystals. Shells pull enemies inward.",
+ "Summon a storm cloud. Lightning chains to five extra targets.",
+ "Collapse orbiting crystals. Light attacks launch seven homing stars.",
+ "Spin and regain 9 stamina. Finishers restore 12.",
+ "Pull enemies in and drain 6 HP.",
+ "Chill and stun enemies in a crescent ahead.",
+ "Echo your slash. Each cut leaves a delayed blast.",
+ "Ignite nearby enemies and drop seven bombs. Finishers fire 12 seekers.",
+ "Ignite nearby enemies. Every strike burns foes ahead.",
+ "Spin and fire three curling leaves with each cut.",
+ "Echo the strike. Every swing fires a homing rune.",
+ "Chill enemies. Finishers fire five bouncing water blades.",
+ "Plant a line of exploding seeds.",
+ "Drain HP on hit. Close attacks also heal 3 HP.",
+ "Chill enemies. Finishers stun nearby foes for 1.4 seconds.",
+ "Fire six homing wasps.",
+ "Expose enemies in a line. Each thrust fires piercing lightning.",
+ "Fire nine bolts and ignite the ground ahead.",
+ "Echo the hit. Every cut releases nine homing hornets.",
+ "Slow foes. Finishers stun the room and explode.",
+ "Strike upward and stagger enemies in front of you.",
+ "Sweep in a circle and pull nearby enemies closer.",
+ "Fire a burst that splits and traps enemies. Gain brief protection.",
+ "Fire five pellets and a spreading blast. Light shots fire three.",
+ "Detonate a plasma round on impact.",
+ "Pull enemies together and blast them.",
+ "Split the shot into bursts of lightning.",
+ "Plant a seed mine that releases four trapping pulses.",
+ "Fire two curling waves that slow enemies on both sides.",
+ "Fire a homing star that explodes on impact.",
+ "Summon a horned hunter. Attack forward to summon another.",
+ "Spin, summon three hunters and ignite the ground.",
+ "Rain swords in a line, one per level. Heal 1 HP per hit.",
+ "Smite nearby enemies and gain brief invulnerability.",
+ "Summon a storm cloud. Shots pierce enemies in a wide wave.",
+ "Grow a tree that lashes foes. Partial charges hatch homing swarms.",
+ "Collapse orbiting crystals. Partial charges fire a beam twice.",
+ "Ignite a fan of fire. Attack left for a ring of cinders.",
+ "Pull enemies closer with curling waves. Attack left to surround yourself.",
+ "Raise a line of stone pillars that staggers enemies.",
+ "Send a cyclone forward. Attack left for a ring of wind blades.",
+ "Smite in a circle. Stay inside for three healing pulses.",
+ "Summon two skeleton guards. Attack forward to summon another.",
+ "Summon a flying eye that fires homing bolts.",
+ "Sweep in a circle and send flames outward.",
+ "Sweep in a circle and send slowing waves through enemies.",
+ "Launch rocks in all directions to stagger foes.",
+ "Fire piercing wind blades in all directions to push foes back.",
+ "Spin and launch homing leaves in all directions.",
+ "Throw five piercing knives in a fan. Light throws fire three.",
+ "Throw ten axes in a circle. Light throws fire six.",
+ "Split frost knives into freezing bursts. Every third throw adds two shards.",
+ "Throw burning axes in a circle and ignite a line ahead.",
+ "Collapse orbiting crystals. Spectral knives bounce twice.",
+ "Collapse orbiting crystals. Axes return and hit enemies again.",
+ "Split the ground in two advancing lines.",
+ "Sweep wind blades across the room.",
+ "Raise a spiral of roots that slow and stun.",
+ "Pull foes between two waves and stun them with ice.",
+ "Send out two shockwaves and a ring of fire.",
+ "Sweep a stream of fire from side to side.",
+ "Spin and carve crossing lines of ice.",
+ "Fire a fan of nine returning frost shards.",
+ "Spin, strike three lanes and launch returning stars.",
+ "Fire three spirals of magic bolts.",
+ "Raise stone pillars in a line.",
+ "Summon two skeleton guards.",
+ "Fire seven homing blades.",
+ "Surround yourself with roots that slow and stun.",
+ "Pull enemies together and blast the center.",
+ "Drop three chilling blasts across the target.",
+ "Ignite two expanding rings around you.",
+ "Fire three pairs of flame bolts.",
+ "Slam the ground and release two shockwaves.",
+ "Carve a cross of ice at the target.",
+ "Leave a delayed ice blast at your feet.",
+ "Close two rings of ice around you.",
+ "Fire four curling streams of sunlight.",
+ "Draw magic bolts inward from all sides.",
+ "Detonate three blasts in a line ahead.",
+ "Fire returning stars from both sides.",
+ "Trap enemies in roots and release six swarms.",
+ "Spin and draw flames into an explosion.",
+ "Fire ice shards at the target from both sides.",
+ "Alternate between a lightning ring and twin fissures.",
+ "Close two walls of fire around the target.",
+ "Fire two streams of flame that cross.",
+ "Summon a hunter and ignite a ring around you.",
+ "Spin and call down a cross of holy strikes.",
+ "Fire two curving fans of stars.",
+ "Smite up to five foes and briefly block damage.",
+ "Fire two crossing volleys of lasers.",
+ "Summon a hunter and trap foes in roots.",
+ "Launch three swarms that circle back.",
+ "Pull enemies in and split the ground in three lines.",
+ "Draw stars inward on both sides of the target.",
+ "Pull foes in and launch returning magic bolts.",
+ "Slow and bleed foes. Bleeding targets freeze more often.",
+ "Freeze enemies in a line. Bolts deal double damage to frozen foes.",
+ "Slam frozen enemies to shatter them and damage nearby foes.",
+ "Ignite enemies. Hit burning targets to restore 3 stamina.",
+ "Rain five fiery strikes. Hits spread fire to nearby foes.",
+ "Consume remaining burn damage in one hit.",
+ "Thrust farther and apply twice the poison.",
+ "Pull enemies in and burst into poison. Hit poisoned foes to heal 1 HP.",
+ "Fire seeking venom shots that spread poison.",
+ "Cut twice. Hits cause twice the usual bleeding.",
+ "Drain HP. Steal 6% of damage dealt to bleeding foes.",
+ "Spin, steal 8% of damage and inflict burn, poison and bleed.",
+ "Shock a wide area. Lightning jumps 3 m farther.",
+ "Cut twice. Bleeding foes are easier to stun.",
+ "Thrust farther. Hits from 4 m away chain to three extra targets.",
+ "Slam the ground and call lightning down on nearby enemies.",
+ "Fire piercing bolts that fork into two lightning chains.",
+ "Spin and call down lightning. Each chain jump gains 10% damage.",
+ "Pull foes in. Water hits add 60% Nature damage.",
+ "Fire compressed air rounds that stagger foes.",
+ "Fire a delayed burst of thorns.",
+ "Spin through nearby enemies with a hooked blade.",
+ "Fan out frost feathers that return to you.",
+ "Trap foes in a closing ring of roots.",
+ "Strike a diagonal line with lightning.",
+ "Split the ground into two lanes of frost.",
+ "Launch two crossing volleys of returning thorns.",
+ "Fire a rotating ring of returning sparks.",
+ "Send three widening ice blasts forward.",
+ "Send two curling swarms after nearby enemies.",
+ "Strike four points with lightning, then hit the center."
+]
+const charge105={
+ Fire:'rain burning meteors',Ice:'raise and shatter ice spikes',Venom:'spread a poison cloud',Holy:'rain holy swords',Demon:'summon hunting imps',Arcane:'implode orbiting crystals',Water:'fire a wide water stream',Air:'push foes back with a gust',Nature:'grow a tree that lashes foes',Lightning:'call a storm that strikes repeatedly'
+}
+const melee105={
+ Fire:'burn twice in an arc',Water:'soak and pull foes in',Ice:'crush frozen foes with twin blades',Nature:'bind foes and recover stamina',Earth:'knock foes back on a second impact',Air:'launch foes into the air',Lightning:'chain stunning bolts',Venom:'poison foes and detonate venom',Demon:'bite twice and steal HP',Holy:'gain brief protection on hit',Arcane:'echo the swing'
+}
+const rangedTraits105={
+ 46:'Shots fire seven extra rays.',48:'Casts add six homing stars.',58:'Finishers and heavies fire 22 stars.',
+ 71:'Curving shots. Finishers create a wave.',72:'Hold fire for a piercing laser.',73:'Shells pull enemies inward.',
+ 74:'Lightning jumps to five extra targets.',75:'Light attacks fire seven homing stars.',
+ 107:'Wide shots pierce enemies.',108:'Partial charges hatch homing swarms.',109:'Partial charges fire a beam twice.',
+ 126:'Knives bounce twice and pierce on charge.',127:'Axes hit again on their return.'
+}
+function weaponText105(id){
+ const type=elements44[id],power=powerType52(id)
+ let body=heavy105[id]
+ if(power&&rangedTraits105[id])return 'Full charge — '+charge105[type]+'. '+rangedTraits105[id]
+ if(power&&id===188)return 'Full charge — fire a wide water stream. Water hits add 60% Nature damage.'
+ if(power&&id===189)return 'Full charge — push enemies back with a wide gust of wind.'
+ if(power&&id===190)return 'Full charge — grow a thorn tree that repeatedly lashes nearby foes.'
+ const extra=power?charge105[type]:art54(id)?melee105[type]:null
+ const label=!power&&ranged22(id)&&payloads43[id]?'Full charge':'Heavy'
+ return label+' — '+body+(extra?' Full charge — '+extra+'.':'')
+}
+for(const [i,w] of arms.entries()){
+ if(!heavy105[i])throw Error('Missing heavy description '+i)
+ Object.defineProperty(w,5,{enumerable:true,configurable:true,get:()=>weaponText105(i)})
+}
 
 function frame(ms){
 let dt=Math.min(.04,(ms-last)/1000);last=ms;U.clearRect(0,0,W,H)
