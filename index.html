@@ -1090,6 +1090,10 @@ function visual23(s,dt){if(s.wave133&&!s.seek)return;s.billboard83=false;
 if(s.payload||s.ringKind==='earth')return
 let root=s.root
 if(!s.kind23){
+if(s.o===P&&s.batched&&!s.ringKind&&!s.wave133&&s.root.scale.x===s.root.scale.y&&s.root.scale.x===s.root.scale.z){
+ const kind=style23(s)
+ if(sprites137.has(kind))return startSprite137(s,kind,dt)
+}
 let kind=s.kind23=s.spell61==='W'?'water':style23(s),lv=s.weaponLevel||1
 s.age23=0
 root.clear()
@@ -1305,7 +1309,7 @@ s.pivot.rotation.x+=s.sign*dt*(s.heavy?23:17)
 s.pivot.rotation.z=.27*sin(8*s.age)
 p.y=.98+.51*sin(2.74*s.age+.43)
 if(s.payload===127&&s.age>.52*stats.flight){
-if(!s.inbound){s.inbound=true;s.touched.clear()}
+if(!s.inbound){s.inbound=true;clearHistory137(s.touched)}
 s.a=angle(P.p.clone().sub(p));if(flat(p,P.p)<.75)s.life=0}
 }else{
 s.pivot.rotation.z+=dt*s.sign*8
@@ -1415,20 +1419,23 @@ cadence21(o,body,wind,swing,step);if(o.flash>0){let j=sin(pi*clamp(o.flash/.12,0
 const coords82={x:new Float64Array(0),z:null,size:null,active:false}
 // Four-unit cells. Keep exact distance comparisons and array order on equal hits.
 let epoch83=0
-function indexShots82(){epoch83++
+function indexShots82(){epoch83++;clearTiles136();coords82.scale136=stats.size*stats.caliber
  const c=coords82,n=E.length
  c.active=n>=32&&shots.length>=10
- if(!c.active)return
+ if(!c.active){if(c.records138)c.records138.length=0;if(roster137.length){roster137=[];generation137++}planner137.active=null;return}
  if(c.x.length<n){
   for(const k of ['x','z','size'])c[k]=new Float64Array(n*2)
   c.next=new Int32Array(n*2)
  }
+ c.records138??=[];c.records138.length=n
+ if(!c.radius138||c.radius138.length<n){c.radius138=new Float64Array(n*2);c.broad139=new Float64Array(n*2)}
  let x0=Infinity,z0=Infinity,x1=-Infinity,z1=-Infinity,largest=0
  for(let i=0;i<n;i++){
   const e=E[i],x=c.x[i]=e.p.x,z=c.z[i]=e.p.z
-  c.size[i]=e.size;largest=Math.max(largest,e.size)
+  c.records138[i]=record136(e);e.slot136=i;const radius=.85*e.size*stats.size*stats.caliber;c.radius138[i]=radius*radius;c.broad139[i]=(radius+1.26)**2;c.size[i]=e.size;largest=Math.max(largest,e.size)
   x0=Math.min(x0,x);z0=Math.min(z0,z);x1=Math.max(x1,x);z1=Math.max(z1,z)
  }
+ refreshRoster137();accept137()
  const w=1+Math.floor((x1-x0)*.25),h=1+Math.floor((z1-z0)*.25)
  if(!(w*h<65536)){c.active=false;return}
  if(!c.head||c.head.length<w*h)c.head=new Int32Array(w*h*2)
@@ -1441,7 +1448,7 @@ function indexShots82(){epoch83++
 }
 function nearestShot82(p,ignore){
  const c=coords82
- if(!c.active)return near(p,E,ignore)
+ if(!c.active)return near(p,E,ignore);if(shots.length>=500&&ignore&&c.scale136===stats.size*stats.caliber)return homing136(p,ignore)
  const x=p.x,z=p.z,X=Math.floor((x-c.x0)*.25),Z=Math.floor((z-c.z0)*.25)
  let best=Infinity,idx=E.length
  for(let j=Math.max(0,Z-1);j<=Math.min(c.h-1,Z+1);j++){
@@ -1463,7 +1470,7 @@ function nearestShot82(p,ignore){
  }
  return E[idx]
 }
-function contactIndex82(s,p){
+function originalContact136(s,p){
  const c=coords82,x=s.startX,z=s.startZ,dx=p.x-x,dz=p.z-z,len=dx*dx+dz*dz||1
  const r=.85*c.largest*stats.size*stats.caliber+.000001
  // Wide piercing volleys typically start inside multiple hit boxes. The earliest
@@ -1657,6 +1664,7 @@ const pair52=(a,b)=>pairable(a)&&pairable(b)&&gun52(a)===gun52(b)
 const basics=[182,93,1,2,3,4,5,6,7,94,95,60,62,64,66,68,76,96,97,98,99,100,101,102,122,123]
 const basic=id=>basics.includes(id)
 const mythic=id=>gradeOf(id)===4
+
 
 
 // Temporary developer tools. Practice owns disposable copies of all progression.
@@ -2285,10 +2293,11 @@ function beeVolley75(first){
  }
 }
 function steer75(s,p,target,dt){
- const dist=flat(target.p,p),aim=Math.atan2(target.p.x-p.x,target.p.z-p.z)
+ const aim=Math.atan2(target.p.x-p.x,target.p.z-p.z)
  if(s.bee75==null){s.a=aim;return}
  const age=s.ageBee75=(s.ageBee75||0)+dt*stats.shot
- const spread=clamp((dist-1)/4,0,1)*clamp(1-age/.34,0,1)
+ if(age>=.34){s.a=aim;p.y=1.15;return}
+ const dist=flat(target.p,p),spread=clamp((dist-1)/4,0,1)*clamp(1-age/.34,0,1)
  const delta=aim-s.a
  s.a+=Math.atan2(sin(delta),cos(delta))*(1-.89*spread)
  s.a+=s.bee75*spread*.09
@@ -4555,8 +4564,8 @@ function paint60(form,frame,c,d=c){
  const mat=new T.MeshBasicMaterial({map:tex,alphaTest:.5,side:T.DoubleSide})
  paints60.set(key,mat);return mat
 }
-function ripple60(p,r,life,c,curve=t=>t){
- const segments=clamp(Math.ceil(r*16),64,224),rows=7
+function ripple60(p,r,life,c,curve=t=>t,bossWave=false){
+ const segments=clamp(Math.ceil(r*16),64,bossWave?448:224),rows=bossWave?14:7
  const geo=new T.RingGeometry(.28,.5,segments,rows)
  const pos=geo.attributes.position,base=height28(p),probe={x:0,z:0},site=sites28.find(q=>inside(q,p))
  const g=artEffect(p,life,(e,t)=>{
@@ -5315,8 +5324,10 @@ function init29(){
  })).catch(e=>console.warn('Audio unavailable',e))
  }catch(e){console.warn('Audio unavailable',e)}
 }
+let hidden136=document.hidden
+document.addEventListener('visibilitychange',()=>{hidden136=document.hidden})
 function cue29(key,level=.6,rate=1,gap=.07,duration=1.4,channel=key){
- let buf=samples29[key];if(!buf||document.hidden||!mix29.effects||voices29.size>=(key.endsWith("32")&&channel!=="feet32"?20:16))return
+ let buf=samples29[key];if(!buf||hidden136||!mix29.effects||voices29.size>=(key.endsWith("32")&&channel!=="feet32"?20:16))return
  let t=AC.currentTime;if(t-last29[channel]<gap)return
  last29[channel]=t
  let src=AC.createBufferSource(),amp=AC.createGain(),end=t+Math.min(duration,buf.duration/rate)
@@ -5665,7 +5676,7 @@ function lobby119(){
   const valid=()=>duo.link===link
   const closed=()=>{if(valid())lost119('Player disconnected. Open Co-op to reconnect.')}
   link.on('close',closed);link.on('error',closed)
-  link.on('open',()=>{if(valid())send119({hello:choice,packed131:true,hits134:true,visual135:true})})
+  link.on('open',()=>{if(valid())send119({hello:choice,packed131:true,hits134:true,visual135:true,groups136:true})})
   link.on('data',m=>{
    if(!valid()||!m||typeof m!=='object')return
    if(duo.live||duo.rematch){
@@ -5673,7 +5684,7 @@ function lobby119(){
     return duo.rematch?onResult121(m):receive119(m)
    }
    if(!duo.ready&&Number.isInteger(m.hello)&&arms[m.hello]){
-    duo.visual135=m.visual135===true;duo.hits134=m.hits134===true;duo.packed131=m.packed131===true;duo.ready=true;duo.other=m.hello
+    duo.groups136=m.groups136===true;duo.visual135=m.visual135===true;duo.hits134=m.hits134===true;duo.packed131=m.packed131===true;duo.ready=true;duo.other=m.hello
     el('me').textContent=host?'You · Host':'You · Guest';el('them').textContent=(host?'Guest · ':'Host · ')+link.peer.slice(8)
     el('gear').textContent=arms[m.hello][0]
     el('begin').disabled=!host;status(host?'Party ready':'Waiting for the host to start')
@@ -5789,10 +5800,28 @@ function unpack119(o,[x,y,z,yaw,hp,phase,wind,aim,move,poses,full,step,attack,sh
   if(o.shift68){if(shift>=0)o.shift68.elapsed=shift;else o.shift68=null}
  }o.wind=wind;o.aim=aim;o.move=move
  if(!hero&&o.type<8){o.swing129=cast122||0;o.fired24=time-(since122??1000)/1000;o.recovery=(rest129||0)/100}
- if(!hero)applyPose119(o,poses)
+ if(!hero){
+  applyPose119(o,poses)
+  // The compact decoder reuses the same 15 numbers for every enemy.
+  // Retain each humanoid's own final joint angles between host updates.
+  if(!o.creature&&Array.isArray(poses)){
+   const saved=o.pose138??=new Array(15)
+   for(let i=0;i<15;i++)saved[i]=poses[i]
+  }
+ }
  if(!hero)o.base119=hp
 }
+// Host AI normally resets the body before additive breathing, attack and
+// recoil offsets. Guest movement bypasses AI. Never integrate those offsets.
+function guestBody138(o){
+ const p=o.body.position
+ p.z=0;p.y=o.type===1||o.type===6?-.12:0
+ if(!o.pose138){o.body.rotation.set(0,0,0);rest(o)}
+}
 function glide119(o,dt){
+ if(o.grounded>0)o.grounded-=dt
+ if(o.stun>0)o.stun=Math.max(0,o.stun-dt)
+ if(o.lift>0&&!(o.lock33>time||o.zap35>time))tickAir20(o,dt)
  if(o.dest119)o.p.lerp(o.dest119,1-Math.exp(-dt*27))
 }
 // Only player rigs carry the detailed pose. Keep enemy packets compact.
@@ -6092,7 +6121,7 @@ function receive119(m){
   if(o){shoot(o,params.a,params.d,false,new V(x,y,z));const s=shots.at(-1);s.root.position.y=y
    for(const k of shotKeys119)if(params[k]!=null)s[k]=params[k]}
  }
- if(m.fx){const [id,p,col,size,life,k]=m.fx,o=c.targets.get(id);if(o)fx(new V(...p),col,size,life,k,o)}
+ if(m.fx){const [id,p,col,size,life,k]=m.fx,o=c.targets.get(id);if(o)fx(new V(...p),col,size,life,k,o,true)}
 }
 const shotKeys119=['a','d','speed24','curve','life','launch65','fall24','return24','element44']
 function copyShots119(){
@@ -7022,13 +7051,15 @@ function arcsTick35(){
 const brush35=new T.Object3D(),line35=new V(),axis35=new V(0,1,0)
 brush35.geometry=cube
 const colors35=[0x1a63fc,0x49ecff,0xffa91a,0xfff595,0xffffff,0xc535f9,0xff8dea].map(color=>new T.MeshBasicMaterial({color}))
+// A detached quaternion avoids rebuilding Euler angles for every ray.
+const rayRotation139=new T.Quaternion(),rayBatches139=colors35.map(material=>({material,geometry:cube,matrixWorld:new T.Matrix4()}))
 function ray35(a,b,w,col){
  line35.subVectors(b,a)
  let len=line35.length();if(len<.001)return
  let m=brush35;m.position.copy(a).lerp(b,.5)
  m.scale.set(w,len+w*.48,w);m.material=colors35[col]
- m.quaternion.setFromUnitVectors(axis35,line35.multiplyScalar(1/len))
- m.matrixWorld.compose(m.position,m.quaternion,m.scale);instancePart(m)
+ rayRotation139.setFromUnitVectors(axis35,line35.multiplyScalar(1/len))
+ const part=rayBatches139[col];part.matrixWorld.compose(m.position,rayRotation139,m.scale);part83(part)
 }
 const arcStart130=new V(),arcEnd130=new V(),jointA130=new V(),jointB130=new V(),bias130=new V(),midA130=new V(),midB130=new V()
 function draw35(){
@@ -8353,15 +8384,36 @@ const climate27=[
 [0xe0663b,0x301a34,0xff9360,0xf6b8a0,0xc33a1a,.024,2.1,0xff8c31],
 [0xb6d9eb,0x122645,0xd9f2ff,0xd7f3ff,0x797bb4,.021,2.18,0xf3ffff],
 [0x9959b2,0x100c31,0xe5b6ff,0xc3adff,0xab387f,.023,1.95,0xffa4ff],[0xe44428,0x1f0816,0xff6742,0xff9982,0xfc3018,.025,2.04,0xff5220],[0xffdea1,0x418aca,0xffedbc,0xfff9ec,0xdc9576,.017,2.22,0xffef94],[0x50b5ac,0x231a55,0x97e5ff,0xa9efd0,0x4e3786,.023,2.15,0xc5ff3c],[0x34356a,0x030821,0xc2deff,0x94aaff,0x6936aa,.014,2.7,0xd7edff]]
-const heaven27=new T.ShaderMaterial({side:T.BackSide,uniforms:{mist:{value:new T.Color()},zen:{value:new T.Color()},epoch:{value:0},region:{value:0}},vertexShader:`
+// Three fixed silhouettes per biome at the original angular pixel density.
+// A periodic lattice also joins the two ends of the panorama at +/- pi.
+function mountainAtlas140(){
+ const width=2200,rows=9,data=new Uint8Array(width*rows*4)
+ function noise(x,period,seed){
+  const u=x*period,i=Math.floor(u),f=u-i
+  const sample=k=>{const a=Math.sin((k%period)*33.1+seed*97.7)*16311.8;return a-Math.floor(a)}
+  return sample(i)+(sample(i+1)-sample(i))*f*f*(3-2*f)
+ }
+ for(let region=0;region<rows;region++)for(let i=0;i<width;i++){
+  const x=i/width,j=(region*width+i)*4
+  for(let k=0;k<3;k++){
+   const h=noise(x,44,k+region)*.22+noise(x,138,k)*.083+noise(x,534,k)*.031+.1-.07*k
+   data[j+k]=Math.round((h+.05)*500)
+  }
+  data[j+3]=255
+ }
+ const map=new T.DataTexture(data,width,rows,T.RGBAFormat)
+ map.magFilter=map.minFilter=T.NearestFilter;map.generateMipmaps=false;map.needsUpdate=true
+ return map
+}
+const heaven27=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{ridges:{value:mountainAtlas140()},mist:{value:new T.Color()},zen:{value:new T.Color()},epoch:{value:0},region:{value:0}},vertexShader:`
 varying vec3 ray;
-void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+void main(){ray=position;vec4 clip=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position=clip.xyww;}`,
 fragmentShader:`
-varying vec3 ray;uniform float epoch,region;uniform vec3 mist,zen;
+varying vec3 ray;uniform sampler2D ridges;uniform float epoch,region;uniform vec3 mist,zen;
 float hash(vec2 p){return fract(sin(dot(p,vec2(33.1,97.7)))*16311.8);}
 float haze(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
 void main(){
-vec3 v=normalize(ray);float x=floor(atan(v.x,-v.z)*350.)/350.,y=floor(v.y*350.)/350.;
+vec3 v=normalize(ray);float az=atan(v.x,-v.z);float x=floor(az*350.)/350.,y=floor(v.y*350.)/350.;
 float t=epoch*.025;vec3 c=mix(mist,zen,smoothstep(-.08,.62,y));
 float n=haze(vec2(5.*x+t,13.*y))+.46*haze(vec2(14.*x+t,32.*y));
 if(region<2.5||region==6.||region==5.)c=mix(c,region==2.||region==5.?zen:mist,.4*step(1.,n));
@@ -8389,8 +8441,8 @@ if(region!=8.){float rad=length(vec2(x+.39,y-.34));
 vec3 light=region==4.?vec3(1.,.37,.74):vec3(1.,.84,.55);
 c+=light*.42*exp(-9.*rad);
 if(rad<.09)c=region==4.&&rad<.079?zen:light*1.7;
-for(int i=0;i<3;i++){float k=float(i);float m=haze(vec2(x*7.,k+region))*.22+haze(vec2(x*22.,k))*.083+.031*haze(vec2(x*85.,k));
-float upper=m+.1-.07*k;if(y<upper){c=mix(mist,zen,.24+k*.18);if(region==3.&&y>upper-.038&&upper>.21)c=mix(c,vec3(1.),.48);}}
+vec3 heights=texture2D(ridges,vec2(fract(az/6.28318530718+.5),(region+.5)/9.)).rgb*.51-.05;
+for(int i=0;i<3;i++){float k=float(i);float upper=heights[i];if(y<upper){c=mix(mist,zen,.24+k*.18);if(region==3.&&y>upper-.038&&upper>.21)c=mix(c,vec3(1.),.48);}}
 }
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
@@ -8442,6 +8494,12 @@ let seals=[],challenge,hiddenOpen=false
 const luckItems82=new Set(['Dice Orchid','Gambler’s Brand'])
 function luckRate82(owned,d){
  return (owned?.048:.105)*(1+Math.min(1,Math.max(0,d-7)/18))
+}
+// Keep level costs and banked XP stable across gates. Depth is zero-based.
+// Offset the rapid rise in enemy count, then restore full rewards by depth 35.
+function shardRate141(d){
+ if(d<4)return 1
+ return Math.min(1,Math.max(.24,.85**(d-3))+.04*Math.max(0,d-15))
 }
 function nextLevel82(level,roll){
  return 2+Math.floor(level*.55+roll*1.8+Math.max(0,level-7)*.19)
@@ -9667,6 +9725,31 @@ function light71(b,m){
 function open71(b){
  if(duo.live)send119({d:depth,tomb:burials28.indexOf(b)+1});b.open=true;shake=.23;nav28=null
  pixels23(new V(b.x,1,b.z+b.t*.72),'#f7bc71',23,3);say('A burial chamber opens')
+}
+// The broad phase is conservative for every segment up to 1.25 metres.
+// A clear cell cannot reach any wall, seal or crypt. Occupied cells still
+// run the original segment tests, including the hit that opens a doorway.
+const clearCells140=new Map()
+let checkedRoom140=null
+function clearPath140(x,z,p,q){
+ const dx=p.x-x,dz=p.z-z
+ if(dx*dx+dz*dz>1.5625||!q?.walls28)return false
+ if(checkedRoom140!==q){clearCells140.clear();checkedRoom140=q}
+ const ix=Math.floor(x*.25),iz=Math.floor(z*.25),key=ix*65536+iz
+ const known=clearCells140.get(key)
+ if(known!==undefined)return known
+ const cx=ix*4+2,cz=iz*4+2
+ let safe=true
+ if(secretDoor&&!hiddenOpen&&inside(secretDoor.q,{x:cx,z:cz},2.51))safe=false
+ if(safe)for(const b of burials28){
+  if(!b.open&&inside(b,{x:cx,z:cz},5.51)){safe=false;break}
+ }
+ if(safe)for(const b of q.walls28){
+  if(b.kind==='gap'||b.kind==='rail')continue
+  if(Math.abs(b.x-cx)<=b.w+3.26&&Math.abs(b.z-cz)<=b.h+3.26){safe=false;break}
+ }
+ clearCells140.set(key,safe)
+ return safe
 }
 function shot71(x,z,p){
  const dx=p.x-x,dz=p.z-z,len2=dx*dx+dz*dz
@@ -11935,14 +12018,21 @@ function cacheRig130(o){
    fixed.push(m)
   }else joints.push(m)
  })
+ // Link the geometry in submission order. Animated pieces still use
+ // their own world matrices. A negative slot distinguishes a live joint.
+ const rigid=new Set(fixed),pieces=o.pieces
  const local=o.local130=new Float64Array(fixed.length*12)
- const parent=o.parent130=[],out=o.out130=[]
- for(let i=0;i<fixed.length;i++){
-  const m=fixed[i],v=m.matrix.elements
-  parent.push(m.parent.matrixWorld.elements)
-  out.push(m.matrixWorld.elements)
+ const parent=o.parent130=[],slots=o.slots139=new Int32Array(pieces.length)
+ const aligned=o.aligned139=new Uint8Array(pieces.length)
+ let count=0
+ for(let i=0;i<pieces.length;i++){
+  const m=pieces[i]
+  if(!rigid.has(m)){slots[i]=-1;continue}
+  const v=m.matrix.elements,k0=slots[i]=count++*12
+  parent[i]=m.parent.matrixWorld.elements
+  aligned[i]=!(v[1]||v[2]||v[4]||v[6]||v[8]||v[9])
   for(let j=0;j<4;j++){
-   const k=i*12+j*3
+   const k=k0+j*3
    local[k]=v[j*4];local[k+1]=v[j*4+1];local[k+2]=v[j*4+2]
   }
  }
@@ -11956,10 +12046,12 @@ function packedRig83(o){
   if(m.parent)m.matrixWorld.multiplyMatrices(m.parent.matrixWorld,m.matrix)
   else m.matrixWorld.copy(m.matrix)
  }
- const v=o.local130,parents=o.parent130,out=o.out130
- for(let i=0,k=0;i<parents.length;i++,k+=12){
-  const b=parents[i],d=out[i]
-  if(!(v[k+1]||v[k+2]||v[k+3]||v[k+5]||v[k+6]||v[k+7])){
+ const v=o.local130,parents=o.parent130,pieces=o.pieces,slots=o.slots139,aligned=o.aligned139
+ for(let i=0;i<pieces.length;i++){
+  const m=pieces[i],k=slots[i]
+  if(k<0){part83(m);continue}
+  const b=parents[i],d=m.matrixWorld.elements
+  if(aligned[i]){
    d[0]=b[0]*v[k];d[1]=b[1]*v[k];d[2]=b[2]*v[k]
    d[4]=b[4]*v[k+4];d[5]=b[5]*v[k+4];d[6]=b[6]*v[k+4]
    d[8]=b[8]*v[k+8];d[9]=b[9]*v[k+8];d[10]=b[10]*v[k+8]
@@ -11973,6 +12065,7 @@ function packedRig83(o){
   d[12]=b[0]*x+b[4]*y+b[8]*z+b[12]
   d[13]=b[1]*x+b[5]*y+b[9]*z+b[13]
   d[14]=b[2]*x+b[6]*y+b[10]*z+b[14]
+  part83(m)
  }
 }
 
@@ -12243,7 +12336,6 @@ function drawRig50(o){
   }
  }else{
   packedRig83(o)
-  for(const m of o.pieces)part83(m)
  }
  o.render50=tick50
  if(prev)prev.copy(p);else o.draw50=p.clone()
@@ -12384,6 +12476,11 @@ if(!clipCrowd.intersectsSphere(crowdSphere))continue
 drawEnemy129(o)
 }
 for(let list of [shots,drops])for(let o of list)if(o.batched){if(o.wave133&&!o.seek)continue;if(o.touched&&!o.payload&&!o.kind23&&o.ringKind!=="earth")visual23(o,0);
+ if(o.flat137){
+  const k=o.root.scale.x
+  billboard135(o.kind23,o.age23,o.root.position,o.a,o.w137*k,o.h137*k,o.width)
+  continue
+ }
  if(o.emitter107){pulse107(o);continue}
  if(o.billboard83&&o.root.children.length===1&&o.sprite23===o.root.children[0]){
   const m=o.sprite23.scale,k=o.root.scale.x;billboard135(o.kind23,o.age23,o.root.position,o.a,m.x*k,m.y*k,o.width);continue
@@ -12822,7 +12919,7 @@ function pause(){
 
 
 
-function near(p=P.p,list=E,ignore){let best=Infinity,out;for(let e of list){let d=(p.x-e.p.x)**2+(p.z-e.p.z)**2;if(d<best&&e.hp>0&&!ignore?.has(e)){best=d;out=e}}return out}
+function near(p=P.p,list=E,ignore,except){let best=Infinity,out;for(let e of list){let d=(p.x-e.p.x)**2+(p.z-e.p.z)**2;if(d<best&&e!==except&&e.hp>0&&!ignore?.has(e)){best=d;out=e}}return out}
 function cost25(id,h){if(dual()&&gun52(P.id)&&id===P.id)return (h>=0?stamina.heavy*(1-stats.thrift51):stamina.light)*.35*(arms[id][4]+arms[P.dualId][4])*stats.eff;return (h>=0?stamina.heavy*(1-stats.thrift51):stamina.light)*arms[id][4]*stats.eff*(ranged22(id)?.5:1)}
 function spend(n){if(P.st<n)return false;P.st-=n;P.delay=stamina.delay*(B.coil?.5:1);return true}
 function movement(){return dir(yaw).multiplyScalar(+!!keys.KeyW-!!keys.KeyS).addScaledVector(dir(yaw-pi/2),+!!keys.KeyD-!!keys.KeyA).normalize()}
@@ -12988,7 +13085,11 @@ hoop(root,0xff9c2a,0,-.86,0,.06).rotation.x=pi/2
 mesh(root,ball,glow(0xffefac),0,0,0,.56)
 for(let i=0;i<10;i++)mesh(root,gem,glow(i%2?0xff6423:0xffde54),0,0,0,.09)
 }
-function projectileHit22(s,e,force){return with44(s.element44||elements44[s.payload??s.source]||active44,()=>contact58(s,e,force))}
+function projectileHit22(s,e,force){
+ const previous=active44
+ active44=s.element44||elements44[s.payload??s.source]||previous
+ try{return contact58(s,e,force)}finally{active44=previous}
+}
 function contact58(s,e,force){const element44=s.element44||elements44[s.payload??s.source]||active44
 
 if(s.kind23&&sparks.length<200){let p=e.p.clone();p.y+=e.size+(e.lift||0)
@@ -13010,23 +13111,39 @@ burst22(e.p,radius)
 // Piercing volleys can splash the same target repeatedly during a single
 // shot pass. Reuse its ordered neighbors until anything moves.
 if(coords82.active&&e.splashEpoch83===epoch83&&e.splashRadius83===radius){
- for(const j of e.neighbors83){
-  const other=E[j]
+ if(simple&&!dev96.one&&amount>0&&power135>0)return fastSplash136(e.neighbors83,amount,element44,rate135,power135)
+ for(const {o:other} of e.neighbors83){
   splashTarget130(other,amount,element44,simple,rate135,power135)
  }
  return
 }
 let list
+const quick136=simple&&!dev96.one&&amount>0&&power135>0
 if(coords82.active){
  list=e.neighbors83??=[];list.length=0
  e.splashEpoch83=epoch83;e.splashRadius83=radius
 }
-for(let j=0;j<E.length;j++){
+const grid=list&&E[e.slot136]===e&&planner137.active?.reach===radius&&planner137.active,offset=grid?e.slot136*(grid.n+1):0
+const count=grid?grid.splash[offset]:E.length
+if(list&&quick136){
+ // During a shot pass all centers use the same live position snapshot.
+ const c=coords82,x=e.p.x,z=e.p.z,r2=radius*radius,slot=E[e.slot136]===e?e.slot136:-1
+ for(let k=0;k<count;k++){
+  const j=grid?grid.splash[offset+1+k]:k
+  if((x-c.x[j])**2+(z-c.z[j])**2<=r2&&j!==slot)list.push(c.records138[j])
+ }
+ return fastSplash136(list,amount,element44,rate135,power135)
+}
+for(let k=0;k<count;k++){
+ const j=grid?grid.splash[offset+1+k]:k
  const other=E[j],dx=e.p.x-(coords82.active?coords82.x[j]:other.p.x)
  if(Math.abs(dx)>radius||other===e)continue
  const dz=e.p.z-(coords82.active?coords82.z[j]:other.p.z)
- if(dx*dx+dz*dz>radius*radius)continue;list?.push(j);splashTarget130(other,amount,element44,simple,rate135,power135)
+ if(dx*dx+dz*dz>radius*radius)continue
+ if(list)list.push(coords82.records138[j])
+ splashTarget130(other,amount,element44,simple,rate135,power135)
 }
+
 }
 
 const chart44={
@@ -13401,11 +13518,15 @@ function drawBomb77(e){
 
 
 
-function fx(p,c,size,life,kind='pulse',owner=null){if(duo.live&&duo.host&&owner?.net&&['wave','trap'].includes(kind))send119({d:depth,fx:[owner.net,p.toArray(),c,size,life,kind]});
+function fx(p,c,size,life,kind='pulse',owner=null,received140=false){
+// Send the final radius and lifetime. Both simulation and the terrain mesh
+// expand at the old speed. Never extend a received wave a second time.
+if(kind==='wave'&&owner?.type===8&&!received140){size*=2;life*=2}
+if(duo.live&&duo.host&&owner?.net&&['wave','trap'].includes(kind))send119({d:depth,fx:[owner.net,p.toArray(),c,size,life,kind]});
 if(kind==='mine'&&(!magical58()||owner==='bomb'||owner==='echo'))return drop77(p,life,owner)
 if(magical58()&&kind==='mine')return seed58(p,life,owner==='echo'?magnitude('echo'):38,active44)
 if(magical58()&&kind==='pulse')return surge58(p,size,active44,casting58||0)
-let root=group();root.position.copy(p);root.position.y=.12;if(kind==='wave'){if(owner)chip62(owner,element61(owner,owner.rite?'rite':owner.move),'wave',p);ripple60(p,size,life,owner?element61(owner,owner.rite?'rite':owner.move):'I');root.removeFromParent()}else if(kind!='trap'){let m=hoop(root,c,0,0,0,1);m.rotation.x=-pi/2;m.full77=true;root.removeFromParent()}else root.removeFromParent();effects.push({root,batch23:kind!=='trap'&&kind!=='wave',size,life,total:life,kind,owner,smash40:kind==='trap'&&['crush','meteor'].includes(owner?.move),theme:kind==='trap'?eruptionType(owner):null,elem61:kind==='trap'?element61(owner,owner.rite?'rite':owner.move):null});return root}
+let root=group();root.position.copy(p);root.position.y=.12;if(kind==='wave'){if(owner)chip62(owner,element61(owner,owner.rite?'rite':owner.move),'wave',p);ripple60(p,size,life,owner?element61(owner,owner.rite?'rite':owner.move):'I',undefined,owner?.type===8);root.removeFromParent()}else if(kind!='trap'){let m=hoop(root,c,0,0,0,1);m.rotation.x=-pi/2;m.full77=true;root.removeFromParent()}else root.removeFromParent();effects.push({root,batch23:kind!=='trap'&&kind!=='wave',size,life,total:life,kind,owner,smash40:kind==='trap'&&['crush','meteor'].includes(owner?.move),theme:kind==='trap'?eruptionType(owner):null,elem61:kind==='trap'?element61(owner,owner.rite?'rite':owner.move):null});return root}
 function label(p,s,c='#fff6cf'){labels.push({p:p.clone(),s,c,t:.75})}
 function blast(p,size,d,st=false,rockFX=true){size*=stats.size;if(rockFX)fracture26(p,size,st);for(let e of E)if(flat(e.p,p)<size)hit(e,d,st?100:0,false)}
 // Non-reactive splash still rolls one crit and one tally per target.
@@ -13453,11 +13574,14 @@ if(d>0&&origin45!=='secondary'&&origin45!=='fusion55'&&element44)react45(e,eleme
 if(d>0&&name46)apply46(e,name46,raw33,stored46)
 if(d>0&&proc&&aff.Infusion&&(source!=null||shot)&&e.hp>0)infuse47(e,raw33,tier)
 if(proc){
-for(let i=0;i<(force>30?15:7);i++){let vel=dir(r()*tau).multiplyScalar(2+5*r());vel.y=r()*6-1
-if(sparks.length>260)break;sparks.push({p:e.p.clone().add(new V(0,e.size*1.2,0)),v:vel,t:.16+r()*.18,c:crit?'#fffbee':force>30?'#ffc766':'#97fcff'})}
+for(let i=0;i<(force>30?15:7);i++){
+// Preserve the random sequence even when the existing spark pool is full.
+if(sparks.length>260){r();r();r();break}
+let vel=dir(r()*tau).multiplyScalar(2+5*r());vel.y=r()*6-1
+sparks.push({p:e.p.clone().add(new V(0,e.size*1.2,0)),v:vel,t:.16+r()*.18,c:crit?'#fffbee':force>30?'#ffc766':'#97fcff'})}
 impact134(e,heavy,crit);if(!shot){stop=.035;shake=.085}
 if(B.fire&&P.swings%4==0)e.burn=Math.max(e.burn,magnitude('fire')*stats.duration)
-if(B.chain){let n=near(e.p,E.filter(a=>a!=e));if(n&&flat(e.p,n.p)<7&&sight28(active||where,e.p,n.p,true,-.18)){flash35(point35(e),point35(n));shock35(n,raw33,0);cueStatus34(n,'arc35',.35,.1);hit(n,d/factor44*magnitude('chain')/100/dmg()/(e.type>=7?stats.elite:1),0,false,null,false,false,null,'Lightning')}}
+if(B.chain){let n=near(e.p,E,null,e);if(n&&flat(e.p,n.p)<7&&sight28(active||where,e.p,n.p,true,-.18)){flash35(point35(e),point35(n));shock35(n,raw33,0);cueStatus34(n,'arc35',.35,.1);hit(n,d/factor44*magnitude('chain')/100/dmg()/(e.type>=7?stats.elite:1),0,false,null,false,false,null,'Lightning')}}
 if(family(P.id)==9){coords82.active=false;e.p.lerp(P.p,.22);siphon34(e,2)}}
 if(force&&e.poise>=stagger50(e)){e.recoil134=time;e.weight134=.44;cue29('guard32',.24,.72,.19,.2,'stagger134');e.stun=e.type>=7?.75:1;e.wind=0;e.poise=0;e.cd=.45;if(B.break)blast(e.p,3,magnitude('break'))}
 return d
@@ -13481,7 +13605,7 @@ P.hp-=d*(o.type===7?1.24:o.type===8&&depth>3?1.12:1)*challenge.damage*(o.trait==
 if(push&&!blocked32&&P.hp>0)shove40(o,push,origin,axis)
 if(P.hp<=0&&revives>0){P.hp=Math.min(capHP(),magnitude('life')||35);revives--;P.inv=2;say('Last Light')}
 }
-function shoot(o,a,d,seek=false,origin=o.p){let root=new T.Group();root.position.copy(origin);root.position.y=1.15;mesh(root,gem,glow(o==P?(P.id>=20?metals[gradeOf(P.id)]:ice):red),0,0,0,.2,.2,.52);if(o===P)root.scale.setScalar(stats.caliber*stats.size*(1+.055*Math.min(8,Math.max(0,rank(arms[P.id][0])-1))));root.removeFromParent();shots.push({root,batched:true,source:o.id,weaponLevel:o===P?rank(arms[o.id][0]):1,o,a,d,seek,life:2.6*(o===P?stats.duration:1),left:o===P?bounces():0,touched:new Set()})}
+function shoot(o,a,d,seek=false,origin=o.p,spriteOnly137=false){let root=spriteOnly137?new SpriteRoot140():new T.Group();root.position.copy(origin);root.position.y=1.15;if(!spriteOnly137)mesh(root,gem,glow(o==P?(P.id>=20?metals[gradeOf(P.id)]:ice):red),0,0,0,.2,.2,.52);if(o===P)root.scale.setScalar(stats.caliber*stats.size*(1+.055*Math.min(8,Math.max(0,rank(arms[P.id][0])-1))));root.removeFromParent();shots.push({root,batched:true,source:o.id,weaponLevel:o===P?rank(arms[o.id][0]):1,o,a,d,seek,life:2.6*(o===P?stats.duration:1),left:o===P?bounces():0,touched:new Set()})}
 // Each beat has a motion, duration scale, damage scale and forward step.
 const chains=[
 [['cut',.91,1,.44],['rise',.92,1,.51],['spin',1.22,1.12,.76]],
@@ -13710,7 +13834,7 @@ else if(h&&id<60)spread=Math.min(.095,1/n)
 else spread=Math.min(spread,1.5/n)
 for(let j=0;j<n;j++){
 const outer=h&&id===68&&Math.abs(j-(n-1)*.5)>.5
-shoot(P,a.angle+(j-(n-1)/2)*(outer?Math.max(.18,spread):spread),d*scale*(outer?.58:1),seek||staff&&level>=2&&j==n-1)
+shoot(P,a.angle+(j-(n-1)/2)*(outer?Math.max(.18,spread):spread),d*scale*(outer?.58:1),seek||staff&&level>=2&&j==n-1,P.p,a.id===69)
 let q=shots.at(-1)
 q.hand107=a.off52?1:0;q.airHeight=P.p.y;q.attack20={ranged:true,input:a.input,serial:a.serial,h:a.h};q.art=a.h>=0||a.input?trait19(a.id,a.input):null;q.heavy=h;q.lv=level
 if(id==16&&h)q.left++
@@ -17485,15 +17609,26 @@ function lateRig92(n,r,shell,bake,cut,joint,crescent,light,core,metal){
 
 
 function updateShots82(dt){
-bursts22=0;indexShots82()
-for(let s of shots){if(s.back66){s.life-=dt;fly66(s,dt);continue}let p=s.root.position,oldX=p.x,oldZ=p.z;if(s.o===P){if(!s.ready22){launch22(s);collect135(s)}s.startX=p.x;s.startZ=p.z}s.life-=dt;if(s.recall25!=null&&(s.recall25-=dt)<=0){s.recall25=null;s.a+=pi;s.curve=0;s.touched.clear();s.life=.56}if(s.return24&&s.life<1.32){s.a+=pi;s.return24=false;s.curve=0}if(s.launch65)p.y=1.15+(s.launch65-1.15)*ease(1-(2.6-s.life)*2);if(s.fall24)p.y=Math.max(1.15,p.y-dt*4.5);if(s.curve)s.a+=dt*s.curve
-if(s.payload){s.startX=p.x;s.startZ=p.z;fly21(s,dt)}if(s.ringKind)fly20(s,dt);if(s.seek){let n=nearestShot82(p,s.spent||s.touched);if(n)steer75(s,p,n,dt)}
-const travel86=dt*(s.o==P?(s.payload?(hatchet(s.payload)?16:27):s.ringKind==='earth'?14:22)*stats.shot:(s.speed24||8));p.x+=sin(s.a)*travel86;p.z+=cos(s.a)*travel86;if((s.o===P&&shot71(oldX,oldZ,p))||!sight28(active||where,{x:oldX,z:oldZ},p,true,-.24)){if(s.pack43)with44(elements44[s.source],()=>detonate43(s,new V(oldX,0,oldZ)));s.life=0;continue}if(tracks75.size){
+bursts22=0;clearCells140.clear();checkedRoom140=null;indexShots82()
+for(let s of shots){
+// Once a plain steering sprite is launched, it needs no mesh updates,
+// charge checks or secondary weapon dispatch. Use the same hit functions.
+if(s.flat137&&s.o===P&&s.ready22&&s.seek&&coords82.active&&shots.length>=500&&
+ !tracks75.size&&!s.art&&!s.element&&!s.airHeight&&!s.spent&&!s.width&&!s.payload&&
+ !s.ringKind&&!s.pack43&&!s.implode&&!s.chill&&!s.curve&&!s.return24&&!s.launch65&&
+ !s.fall24&&!s.leaves&&s.recall25==null&&!s.back66){
+ steerSprite140(s,dt)
+ continue
+}
+if(s.back66){s.life-=dt;fly66(s,dt);continue}let p=s.root.position,oldX=p.x,oldZ=p.z;if(s.o===P){if(!s.ready22){launch22(s);collect135(s)}s.startX=p.x;s.startZ=p.z}s.life-=dt;if(s.recall25!=null&&(s.recall25-=dt)<=0){s.recall25=null;s.a+=pi;s.curve=0;clearHistory137(s.touched);s.life=.56}if(s.return24&&s.life<1.32){s.a+=pi;s.return24=false;s.curve=0}if(s.launch65)p.y=1.15+(s.launch65-1.15)*ease(1-(2.6-s.life)*2);if(s.fall24)p.y=Math.max(1.15,p.y-dt*4.5);if(s.curve)s.a+=dt*s.curve
+if(s.payload){s.startX=p.x;s.startZ=p.z;fly21(s,dt)}if(s.ringKind)fly20(s,dt);if(s.o===P&&coords82.active&&shots.length>=500&&!s.spent)mark136(s.touched)
+if(s.seek){let n=nearestShot82(p,s.spent||s.touched);if(n)steer75(s,p,n,dt)}
+const travel86=dt*(s.o==P?(s.payload?(hatchet(s.payload)?16:27):s.ringKind==='earth'?14:22)*stats.shot:(s.speed24||8));p.x+=sin(s.a)*travel86;p.z+=cos(s.a)*travel86;if(!(s.o===P&&shots.length>=100&&clearPath140(oldX,oldZ,p,active||where))&&((s.o===P&&shot71(oldX,oldZ,p))||!sight28(active||where,{x:oldX,z:oldZ},p,true,-.24))){if(s.pack43)with44(elements44[s.source],()=>detonate43(s,new V(oldX,0,oldZ)));s.life=0;continue}if(tracks75.size){
  const kind=s.o===P?s.element44||elements44[s.payload??s.source]:types55[shotElement61(s)]
  trailPulse75(p,kind,s.width||.26)
  if(s.o===P&&aff.Infusion)for(const item of infusions47)if(weightOf(item.key))trailPulse75(p,item.type,s.width||.26)
 }
-s.root.rotation.y=s.a;visual23(s,dt)
+if(s.flat137||s.billboard83&&s.sprite23&&s.root.children.length===1&&s.o===P){s.age23+=dt}else{s.root.rotation.y=s.a;visual23(s,dt)}
 if(s.o===P){
 s.travel=(s.travel||0)+Math.hypot(p.x-s.startX,p.z-s.startZ)
 if(s.pack43&&!s.pack43.spent&&(s.life<=0||s.travel>=arms[s.source][2]*stats.flight))with44(elements44[s.source],()=>detonate43(s,p))
@@ -17508,11 +17643,34 @@ let v=probe50.copy(e.p).sub(p)
 if(Math.abs(v.dot(lat))<s.width*stats.size*stats.caliber+.48*e.size&&Math.abs(v.dot(aim))<.7*e.size+dt*11*stats.shot){
 s.touched.add(e);projectileHit22(s,e,30);if(s.art)contact19(e,s.art,s.d,P.p,s.heavy,s.lv)
 if(--s.pierce<=0){s.life=0;break}}}continue}
-if(s.o==P){let e=flightContact(s,p);if(e){projectileHit22(s,e,s.ringKind==='earth'?68:20);s.touched.add(e);if(s.leaves){let hits=(s.leaves.get(e)||0)+1;s.leaves.set(e,hits);if(hits>=2)s.spent.add(e)}if(s.ringKind)elementImpact20(s,e);if(s.element||s.art)with44(s.element44||elements44[s.payload??s.source],()=>contact19(e,s.element||s.art,s.d,P.p,s.element||s.heavy,s.lv||1));if(s.payload===125)e.burn=Math.max(e.burn,3*stats.duration);if(s.chill)e.slow=2.1;if(s.implode){gravity(p,9);with44(s.element44||elements44[s.payload??s.source],()=>blast(p,6,s.d*.87,true))}if(s.pierce>0){s.pierce--;continue}
+if(s.o==P){let e=flightContact(s,p);if(e){projectileHit22(s,e,s.ringKind==='earth'?68:20);remember137(s.touched,e);if(s.leaves){let hits=(s.leaves.get(e)||0)+1;s.leaves.set(e,hits);if(hits>=2)s.spent.add(e)}if(s.ringKind)elementImpact20(s,e);if(s.element||s.art)with44(s.element44||elements44[s.payload??s.source],()=>contact19(e,s.element||s.art,s.d,P.p,s.element||s.heavy,s.lv||1));if(s.payload===125)e.burn=Math.max(e.burn,3*stats.duration);if(s.chill)e.slow=2.1;if(s.implode){gravity(p,9);with44(s.element44||elements44[s.payload??s.source],()=>blast(p,6,s.d*.87,true))}if(s.pierce>0){s.pierce--;continue}
 let target=s.left>0&&nearestShot82(p,s.touched)
-if(target){s.left--;s.seek=true;s.a=angle(target.p.clone().sub(p));bounce135(p)}else s.life=0}}
+if(target){s.left--;s.seek=true;s.a=Math.atan2(target.p.x-p.x,target.p.z-p.z);bounce135(p)}else s.life=0}}
 else if(!duo.down&&flat(p,P.p)<.72&&P.p.y<1.2){if(hurt(s.o,s.d,false,0,{projectile65:true}))reflect66(s);else{pixels23(p,'#ff7139',6);s.life=0}}}
-coords82.active=false;
+plan137();marked136=null;coords82.active=false;
+}
+
+function steerSprite140(s,dt){
+ const p=s.root.position,x=s.startX=p.x,z=s.startZ=p.z
+ s.life-=dt
+ mark136(s.touched)
+ const target=nearestShot82(p,s.touched)
+ if(target)steer75(s,p,target,dt)
+ const step=dt*(22*stats.shot)
+ p.x+=sin(s.a)*step;p.z+=cos(s.a)*step
+ if(!clearPath140(x,z,p,active||where)&&(shot71(x,z,p)||!sight28(active||where,{x,z},p,true,-.24))){
+  s.life=0;return
+ }
+ s.age23+=dt
+ s.travel=(s.travel||0)+Math.hypot(p.x-x,p.z-z)
+ const e=flightContact(s,p)
+ if(!e)return
+ projectileHit22(s,e,20);remember137(s.touched,e)
+ if(s.pierce>0){s.pierce--;return}
+ const next=s.left>0&&nearestShot82(p,s.touched)
+ if(next){
+  s.left--;s.a=Math.atan2(next.p.x-p.x,next.p.z-p.z);bounce135(p)
+ }else s.life=0
 }
 function updateEffects82(dt){
 trails75();for(let i=0,n=effects.length;i<n;i++){const e=effects[i];e.life-=dt;let size=e.size*(1-e.life/e.total)
@@ -17520,7 +17678,7 @@ if(e.kind==='art'){e.animate(e,clamp(1-e.life/e.total,0,1),dt);continue}
 if(e.kind=='trap'){hazard(e);continue}if(e.kind=='cut'){if(e.el)ink61(e.el,'slash');let t=1-e.life/e.total;e.root.children[0].geometry.setDrawRange(Math.floor(Math.max(0,t-.48)*48)*6,Math.ceil(Math.min(.48,t)*48)*6);e.root.scale.setScalar(.91+t*.14);continue}
 e.root.scale.setScalar(size)
 
-if(e.kind=='wave'&&!e.hit&&Math.abs(flat(P.p,e.root.position)-size)<.54){e.hit=true;if(P.p.y<.38)hurt(e.owner,19,true,3.25,e.root.position)}}
+if(e.kind=='wave'&&!e.hit&&Math.abs(flat(P.p,e.root.position)-(e.owner?.type===8?Math.min(size,e.size):size))<.54){e.hit=true;if(P.p.y<.38)hurt(e.owner,19,true,3.25,e.root.position)}}
 compact86(shots);compact86(effects)
 }
 // Preserve simulation order and reverse cleanup order without repeated splice shifts.
@@ -17547,7 +17705,7 @@ const movedX37=P.p.x,movedZ37=P.p.z
 arcsTick35();ttl-=dt;flash-=dt;shake-=dt;if(!guest119())explore();else{where=rooms.find(q=>inside(q,P.p,-.35))||where;if(where.treasure||where.secret)where.seen=where.done=true;}tickSeals(dt);tick28(dt);tick38();if(!guest119())summon(dt);if(duo.live&&duo.host&&duo.request){const [x,z]=duo.request;duo.request=null;const i=drops.findIndex(a=>a.locked49&&flat(a.root.position,{x,z})<.4);if(i>=0){drops.splice(i,1)[0].root.removeFromParent();event119("Locked coffer",{x,z});return reward("Locked coffer")}}
 satellite.visible=!duo.down&&!!B.orb;satellite.position.copy(P.p).addScaledVector(dir(time*3.6*stats.shot),3*stats.size);satellite.position.y+=1
 tick50++;indexMob();for(let o of E){if(o.hp>0){if(o.type!==8&&o.exposed>0)o.exposed-=dt;if(guest119()){glide119(o,dt);tick33(o,dt);o.flash=(o.flash||0)-dt}else if(duo.live)target119(o,dt);else ai(o,dt);o.skip50=skipPose50(o)
-if(!o.dummy134&&!(o.lock33>time)&&!o.skip50){if(!o.customRig130&&!guest119())blendPose(o,dt+(o.wait50||0),29);o.wait50=0;o.animate?.();creature21(o);motion24(o,dt);if(o.king122!=null)animate122(o,dt);else if(o.type===8){signal87(o);animate88(o,dt)}if(o.forms68||o.crown68)unfold68(o)}
+if(!o.dummy134&&!(o.lock33>time)&&!o.skip50){if(guest119()&&!o.creature)guestBody138(o);if(!o.customRig130&&!guest119())blendPose(o,dt+(o.wait50||0),29);o.wait50=0;o.animate?.();creature21(o);motion24(o,dt);if(o.king122!=null)animate122(o,dt);else if(o.type===8){signal87(o);animate88(o,dt)}if(o.forms68||o.crown68)unfold68(o);if(guest119()&&o.pose138&&!o.lift)applyPose119(o,o.pose138)}
 if(o.dummy134){o.lift=0;o.p.copy(o.home)}if(o.skip50)o.wait50=Math.min(.1,(o.wait50||0)+dt);if(o.lift>0&&!(o.lock33>time)){let model=o.creature||o.body;model.position.y+=o.lift;if(o.creature)model.rotation.z=.49*sin(o.lift*1.5)}};if(!duo.down&&B.orb&&flat(o.p,satellite.position)<stats.size&&!(o.next>time)){hit(o,magnitude('orb'),0,false);o.next=time+.45/speedNow()}}
 if(duo.live&&duo.host)copyShots119();updateShots82(dt);updateEffects82(dt);if(guest119())settle119()
 E=E.filter(e=>{if(e.hp>0)return true;if(e.knock39)slide39(e,Infinity);if(stats.spread33&&e.burn>0)for(let n of E)if(n.hp>0&&flat(e.p,n.p)<4)ignite33(n,Math.min(5,stats.spread33)*(e.heat33||8));if(duo.live){duo.targets.delete(e.net);if(duo.host)send119({d:depth,dead:e.net})}kills++;if(e.type===8){battle30=false;score30()}lootKill(e);trigger('kill',e.p);if(e.role67!=='melee'&&e.trait=='Split')for(let i=0;i<8;i++)shoot(e,tau*i/8,9);if(!guest119())drop(e.p);vanish75(e);if(e.type===8)pixels23(e.p,'#ffd279',42,2);e.root.removeFromParent();if(e.plunge39)tumble39(e)
@@ -17573,10 +17731,15 @@ if(a.pulled){p.lerp(P.p,1-Math.exp(-dt*7));p.y=(a.kind==="Key"?.77:.39)+.69*clam
 const collector=duo.live&&!duo.partnerDown&&!a.kind&&(a.cache||!a.value)&&(duo.down||flat(duo.ally.p,p)<flat(P.p,p))?duo.ally:P;if(!a.cache&&!a.kind&&flat(collector.p,p)<(collector===P?stats.magnet:collector.mag))p.lerp(collector.p,dt*6)
 if(flat(collector.p,p)<1.45){drops.splice(i,1);a.root.removeFromParent();if(a.value&&a.kind!=='Potion')cue29('coin',.45,1,.075);else if(a.cache||a.boss25!=null)cue29('win',.51);else if(a.kind)cue29('magic',.31);else cue29('arrow',.13,1.45,.15)
 if(a.boss25!=null)return claim25(a.boss25,a.weapon26);if(a.kind==='Key'){brass49++;label(P.p,'+1 Gold key','#ffe15c');say('Gold key found');continue}if(a.value){if(a.kind==='Potion'){heal++;label(P.p,'+1 Flask','#ff8477')}else{coins+=a.value;label(P.p,'+'+fmt(a.value)+' Gold','#ffde73')}continue}if(a.kind){powerup(a.kind);continue}if(a.cache){pixels23(p,'#ffe39b',18,3);if(duo.live)event119(a.cache,p);return reward(a.cache)}
-xp+=Math.min(10,duo.live?(stats.xp+duo.ally.xmod)/2:stats.xp);if(levelCheck())return}}
+xp+=enemyXP137();if(levelCheck())return}}
 if(!duo.down)tickShop49();if(mode!=='play')return
 if(!guest119()&&cleared()&&open26>=.95&&flat(duo.down?duo.ally.p:P.p,gate.position)<3){let crown=drops.find(a=>a.boss25!=null);if(crown){drops.splice(drops.indexOf(crown),1);crown.root.removeFromParent();return claim25(crown.boss25,crown.weapon26)}if(duo.live)event119("Gate tribute");return travel()}
 labels=labels.filter(l=>(l.t-=dt)>0)
+}
+// Halve the shared award after the existing XP modifier cap. Keep fractional XP.
+function enemyXP137(){
+ const reward=duo.live ? .5*Math.min(10,(stats.xp+duo.ally.xmod)/2) : Math.min(10,stats.xp)
+ return reward*shardRate141(depth)
 }
 function need(){return threshold*(duo.live?2:1)}
 const hudPoint83=new V()
@@ -17810,41 +17973,67 @@ function packShots135(msg){
  const n=shots.length+newShots135.length
  if(!n&&!duo.hasShots135)return
  const bytes=new ArrayBuffer(Math.min(4096,n)*16),v=new DataView(bytes)
- let i=0
+ // A run carries one appearance header and up to 255 exact position records.
+ const grouped=duo.groups136&&n>12
+ let i=0,header=-1,count=0,prev=-1,prevLevel=0,used=0
  function put(s){
-  if(!s.net135||i>=bytes.byteLength)return
+  if(!s.net135||used>=4096)return
+  used++
   const p=s.root.position
   const kind=s.payload?'knife':s.kind23||style23(s)
+  const flags=Math.max(0,shotKinds135.indexOf(kind))|(s.heavy?32:0)|(s.life<=0?64:0)|(s.hand107!=null?128:0)
+  const level=s.weaponLevel||1
+  const style=(flags<<24)|(Math.min(255,s.root.scale.x*24)<<16)|(Math.min(255,(s.width||0)*16)<<8)|((s.payload||s.source||0)&255)
+  if(grouped){
+   if(header<0||count===255||style!==prev||prevLevel!==level){
+    header=i;count=0;prev=style;prevLevel=level
+    v.setUint8(i+1,level);v.setUint32(i+2,style);i+=6
+   }
+   v.setUint8(header,++count)
+  }else{
+   v.setUint8(i+10,level);v.setUint32(i+12,style)
+  }
   v.setUint16(i,s.net135)
   v.setInt16(i+2,(p.x-P.p.x)*64);v.setInt16(i+4,(p.z-P.p.z)*64)
   v.setInt16(i+6,(s.muzzleY132??p.y)*64)
-  v.setInt16(i+8,s.a*32768/pi);v.setUint8(i+10,s.weaponLevel||1)
-  v.setUint8(i+12,Math.max(0,shotKinds135.indexOf(kind))|(s.heavy?32:0)|(s.life<=0?64:0)|(s.hand107!=null?128:0))
-  v.setUint8(i+13,Math.min(255,s.root.scale.x*24))
-  v.setUint8(i+14,Math.min(255,(s.width||0)*16))
-  v.setUint8(i+15,s.payload||s.source||0);i+=16
+  v.setInt16(i+8,s.a*32768/pi)
+  i+=grouped?10:16
  }
+ if(grouped)msg.groups136=true
  for(const s of shots)if(s.o===P&&s.life>0)put(s)
  for(const s of newShots135)if(s.life<=0)put(s)
  if(i||duo.hasShots135)msg.shots135=i===bytes.byteLength?bytes:bytes.slice(0,i)
 }
 function readShots135(m){
  const bytes=m.shots135
- if(!(bytes instanceof ArrayBuffer||bytes instanceof Uint8Array)||bytes.byteLength%16||bytes.byteLength>65536)return
+ if(!(bytes instanceof ArrayBuffer||bytes instanceof Uint8Array)||(!m.groups136&&bytes.byteLength%16)||bytes.byteLength>65536)return
  const v=bytes instanceof Uint8Array?new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength):new DataView(bytes)
  const now=performance.now(),duration=clamp(now-lastShots135,32,115)
  lastShots135=now;for(const s of replicas135.values())s.expire=Math.min(s.expire,now+12)
- for(let i=0;i<v.byteLength;i+=16){
-  const id=v.getUint16(i),flags=v.getUint8(i+12),kind=shotKinds135[flags&31]
+ let count=0,style=0,level=1
+ const grouped=m.groups136===true
+ for(let i=0;i<v.byteLength;i+=grouped?10:16){
+  if(grouped){
+   if(!count){
+    if(i+6>v.byteLength)return
+    count=v.getUint8(i);level=v.getUint8(i+1);style=i+2;i+=6
+    if(!count||i+count*10>v.byteLength)return
+   }
+   count--
+  }else{
+   if(i+16>v.byteLength)return
+   level=v.getUint8(i+10);style=i+12
+  }
+  const id=v.getUint16(i),flags=v.getUint8(style),kind=shotKinds135[flags&31]
   const x=m.state[0]+v.getInt16(i+2)/64,z=m.state[2]+v.getInt16(i+4)/64,y=v.getInt16(i+6)/64
   if(!kind||!Number.isFinite(x+y+z))continue
   let s=replicas135.get(id)
   const a=v.getInt16(i+8)*pi/32768
   if(!s){
    const simple=['nature','swarm','shock','fire','star','arcane','frost'].includes(kind)||kind==='water'&&!(flags&32)
-   const root=simple?{scale:new V(),position:new V(),rotation:{}}:new T.Group(),source=v.getUint8(i+15)
-   root.scale.setScalar(Math.max(.04,v.getUint8(i+13)/24))
-   s={simple,root,source:arms[source]?source:0,flavor25:kind,o:P,heavy:!!(flags&32),width:v.getUint8(i+14)/16,batched:true,to:new V(),from:new V(),weaponLevel:v.getUint8(i+10)||1}
+   const root=simple?{scale:new V(),position:new V(),rotation:{}}:new T.Group(),source=v.getUint8(style+3)
+   root.scale.setScalar(Math.max(.04,v.getUint8(style+1)/24))
+   s={net135:id,simple,root,source:arms[source]?source:0,flavor25:kind,o:P,heavy:!!(flags&32),width:v.getUint8(style+2)/16,batched:true,to:new V(),from:new V(),weaponLevel:level||1}
    if(kind==='laser'&&(flags&128)){s.emitter107=true;s.kind23='laser';s.age23=0}
    if(kind==='earth'){
     s.pivot=group(root);s.parts=[mesh(s.pivot,ball,0x985c34,0,0,0,.44,.38,.48),mesh(s.pivot,ball,0xe1a56a,.21,.19,.08,.19,.23,.24)]
@@ -17860,17 +18049,17 @@ function readShots135(m){
   }
   s.from.copy(s.root.position);s.to.set(x,y,z);s.a=a;s.start=now;s.duration=duration
   s.expire=now+duration+(flags&64?16:80)
-  s.travel=Math.hypot(x-m.state[0],z-m.state[2])
+  if(s.emitter107)s.travel=Math.hypot(x-m.state[0],z-m.state[2])
  }
 }
 function drawPartner135(){
  const now=performance.now()
- for(const [id,s] of replicas135){
-  if(now>s.expire){replicas135.delete(id);continue}
+ for(const s of replicas135.values()){
+  if(now>s.expire){replicas135.delete(s.net135);continue}
   const root=s.root,p=root.position
   p.lerpVectors(s.from,s.to,Math.min(1,(now-s.start)/s.duration))
   const h=height28(p);p.y+=h
-  root.rotation.y=s.a
+  if(!s.simple)root.rotation.y=s.a
   const dt=Math.min(.08,(now-(s.last||now))/1000);s.last=now
   if(s.simple){
    const w=s.width?2.2*s.width:s.flavor25==='water'?1.25:s.flavor25==='swarm'?.88:1.16
@@ -17881,7 +18070,7 @@ function drawPartner135(){
   else if(s.emitter107)pulse107(s)
   else{
    visual23(s,dt)
-   if(s.billboard83){const m=s.sprite23.scale,k=root.scale.x;billboard135(s.kind23,s.age23,p,s.a,m.x*k,m.y*k,s.width)}
+   if(s.flat137){const k=root.scale.x;billboard135(s.kind23,s.age23,p,s.a,s.w137*k,s.h137*k,s.width)}else if(s.billboard83){const m=s.sprite23.scale,k=root.scale.x;billboard135(s.kind23,s.age23,p,s.a,m.x*k,m.y*k,s.width)}
    else{root.updateMatrixWorld();for(const b of root.children)instancePart(b)}
   }
   p.y-=h
@@ -17895,19 +18084,27 @@ function drawPartner135(){
 
 
 // Write the same rotated camera quad straight to the current frame's instance buffer.
-const bill135=new Map()
+const bill135=new Map(),frames136=Object.create(null)
 function billboard135(kind,age,p,angle,w,h,wide){
- const mat=frame23(kind,Math.floor(age*15)%4),m=C.matrixWorld.elements
+ const cycle=frames136[kind]??=[],frame=Math.floor(age*15)%4
+ const mat=cycle[frame]??=frame23(kind,frame),m=C.matrixWorld.elements
  let b=bill135.get(mat)
  if(!b||b.parent!==S||b.count===b.instanceMatrix.count){
   brush34.material=mat;instancePart(brush34);b=brush34.pool50;b.count--;bill135.set(mat,b)
  }
- const dx=sin(angle),dz=cos(angle)
- let tilt=0
- // Project onto camera right/up using column-major axes.
- if(!wide)tilt=Math.atan2(dx*m[4]+dz*m[6],dx*m[0]+dz*m[2])
- if(kind==='nature')tilt+=.43*sin(age*15)
- const u=cos(tilt),v=sin(tilt),a=b.instanceMatrix.array,k=b.count++*16
+ // Normalize the projected heading directly. This is the same rotation as
+ // cos(atan2(y,x)), sin(atan2(y,x)), including the animated leaf wobble.
+ let u=1,v=0
+ if(!wide){
+  const dx=sin(angle),dz=cos(angle),x=dx*m[0]+dz*m[2],y=dx*m[4]+dz*m[6]
+  const norm=Math.sqrt(x*x+y*y)
+  if(norm){u=x/norm;v=y/norm}
+ }
+ if(kind==='nature'){
+  const wobble=.43*sin(age*15),c=cos(wobble),s=sin(wobble),old=u
+  u=u*c-v*s;v=old*s+v*c
+ }
+ const a=b.instanceMatrix.array,k=b.count++*16
  for(let i=0;i<3;i++){
   a[k+i]=(u*m[i]+v*m[4+i])*w
   a[k+4+i]=(u*m[4+i]-v*m[i])*h
@@ -17928,16 +18125,356 @@ function bounce135(p){
   bounceMesh135=hoop(new T.Group(),ice,0,0,0,1)
   bounceMesh135.full77=true
  }
- const e=bouncePool135.pop()||{root:new T.Group(),kind:'pulse',bounce135:true,total:.13,size:.9}
+ const e=bouncePool135.pop()||{root:new SpriteRoot140(),kind:'pulse',bounce135:true,total:.13,size:.9}
  e.root.position.set(p.x,.12,p.z);e.life=.13;e.root.scale.setScalar(1)
  effects.push(e)
 }
 function drawBounce135(e){
  const p=e.root.position,s=e.root.scale.x
+ // Identical full-resolution torus, fixed orientation. Write directly to the
+ // existing mesh batch until it needs to grow, then use normal allocation.
+ const b=bounceMesh135.pool50
+ if(b&&b.parent===S&&b.count<b.instanceMatrix.count){
+  const d=b.instanceMatrix.array,i=b.count++*16
+  d[i]=s;d[i+1]=d[i+2]=d[i+3]=d[i+4]=d[i+5]=0
+  d[i+6]=-s;d[i+7]=d[i+8]=0;d[i+9]=s;d[i+10]=d[i+11]=0
+  d[i+12]=p.x;d[i+13]=p.y;d[i+14]=p.z;d[i+15]=1
+  return
+ }
  bounceMesh135.matrixWorld.set(s,0,0,p.x,0,0,s,p.y,0,-s,0,p.z,0,0,0,1)
  part83(bounceMesh135)
 }
 
+
+
+// Stamp the current shot's exclusions once for steering, collision and bouncing.
+// Slots are only valid for this frame. Ignore references to defeated enemies.
+let marked136=null,bits137=null
+function mark136(set){marked136=set;bits137=history137(set)}
+// Cache broad phase candidates per 2 m tile for one stationary shot pass.
+// Narrow phase tests the original segment and radius in spawn order.
+const tiles136=new Map(),tilePool136=[]
+// Steering and collision usually start at the same point.
+let lastTile140=null,lastKey140=0
+function clearTiles136(){
+ lastTile140=null
+ for(const tile of tiles136.values()){
+  if(tile.remote){tile.order=tile.dist=null;tile.remote=false}
+  tilePool136.push(tile)
+ }
+ tiles136.clear()
+}
+function tile136(x,z){
+ const ix=Math.floor(x*.5),iz=Math.floor(z*.5),key=ix*65536+iz
+ if(lastTile140&&lastKey140===key)return lastTile140
+ lastKey140=key
+ const old=tiles136.get(key)
+ if(old)return lastTile140=old
+ const c=coords82,N=E.length
+ let tile=tilePool136.pop()
+ if(!tile||tile.ids.length<N)tile={ids:new Int32Array(N*2),r2:new Float64Array(N*2)}
+ // One bit per enemy. Iterate set bits in spawn order even across signed bit 31.
+ const words=(N+31)>>>5
+ if(!tile.mask138||tile.mask138.length<words)tile.mask138=new Uint32Array(words)
+ else tile.mask138.fill(0)
+ tile.words=words
+ lastTile140=tile
+ const g=planner137.active,t=g?.tiles.get(key)
+ tile.drift=0
+ if(t!=null){
+  const k=t*(N+1),len=g.contact[k]
+  for(let j=0;j<len;j++){
+   const i=tile.ids[j]=g.contact[k+1+j]
+   const u=Math.max(0,Math.abs(c.x[i]-ix*2-1)-1),v=Math.max(0,Math.abs(c.z[i]-iz*2-1)-1)
+   if(u*u+v*v<=c.broad139[i])tile.mask138[i>>>5]|=1<<(i&31)
+   tile.r2[j]=c.radius138[i]
+  }
+  tile.n=len;tile.drift=g.drift
+  tile.sorted=true;tile.remote=true;tile.offset140=t*N
+  tile.order=g.order;tile.dist=g.distance
+  tiles136.set(key,tile);return tile
+ }
+ if(tile.remote){tile.order=tile.dist=null;tile.remote=false}
+ let count=0
+ for(let i=0;i<N;i++){
+
+  const dx=Math.max(0,Math.abs(c.x[i]-ix*2-1)-1)
+  const dz=Math.max(0,Math.abs(c.z[i]-iz*2-1)-1)
+  if(dx*dx+dz*dz>c.broad139[i])continue
+  tile.mask138[i>>>5]|=1<<(i&31);tile.ids[count]=i;tile.r2[count++]=c.radius138[i]
+ }
+ tile.offset140=0;tile.sorted=false;tile.n=count;tiles136.set(key,tile)
+ return tile
+}
+function contactIndex82(s,p){
+ const x=s.startX,z=s.startZ,dx=p.x-x,dz=p.z-z,len=dx*dx+dz*dz
+ if(shots.length<100||len>1.5625||coords82.scale136!==stats.size*stats.caliber)return originalContact136(s,p)
+ const marked=marked136===s.touched,c=coords82,tile=tile136(x,z),ids=tile.ids,r2=tile.r2
+ let best=Infinity,target
+ if(marked&&tile.n>=16){
+  for(let w=0;w<tile.words;w++){
+   let remaining=tile.mask138[w]&~bits137[w]
+   while(remaining){
+    const i=(w<<5)+31-Math.clz32(remaining&-remaining)
+    remaining&=remaining-1
+    const u=c.x[i]-x,v=c.z[i]-z,dot=u*dx+v*dz
+    const t=dot<=0?0:dot>=len?1:dot/len
+    if(t>=best||(u-t*dx)**2+(v-t*dz)**2>=c.radius138[i])continue
+    const e=E[i]
+    if(e.hp<=0||s.spent?.has(e))continue
+    if(!t)return e
+    target=e;best=t
+   }
+  }
+  return target
+ }
+ for(let j=0;j<tile.n;j++){
+  const i=ids[j];if(marked&&(bits137[i>>>5]&(1<<(i&31))))continue;const u=c.x[i]-x,v=c.z[i]-z,dot=u*dx+v*dz
+  const t=dot<=0?0:dot>=len?1:dot/len
+  if(t>=best||(u-t*dx)**2+(v-t*dz)**2>=r2[j])continue
+  const e=E[i]
+  if(e.hp<=0||(!marked&&s.touched.has(e))||s.spent?.has(e))continue
+  if(!t)return e
+  target=e;best=t
+ }
+ return target
+}
+
+// One record per target, shared by all centers in the current shot pass.
+// Calculate normal and critical variants lazily, rolling independently on every hit.
+// Direct hits, network updates and splash all read and write the same values.
+// Keep them on a fixed-layout record instead of probing hundreds of optional
+// animation and AI properties for every target of every piercing hit.
+const fields139={
+ hp:{configurable:true,enumerable:true,get(){return this.splash136.hp},set(n){this.splash136.hp=n}},
+ flash:{configurable:true,enumerable:true,get(){return this.splash136.flash},set(n){this.splash136.flash=n}},
+ exposed:{configurable:true,enumerable:true,get(){return this.splash136.exposure},set(n){this.splash136.exposure=n}}
+}
+function record136(o){
+ let a=o.splash136
+ if(!a){
+  a=o.splash136={o,version:-1,base:0,up:0,normalLabel:null,critLabel:null,
+   type:o.type,skip:false,affinity:null,exposed:false,factor:1,epoch:-1,
+   hp:o.hp,flash:o.flash,exposure:o.exposed}
+  if(o.type<8)Object.defineProperties(o,fields139)
+ }
+ if(a.epoch!==epoch83){
+  a.epoch=epoch83;a.skip=o.shift68;a.affinity=o.affinity44
+ }
+ return a
+}
+const config136={};let splashes136=0
+function fastSplash136(list,amount,element,rate,power){
+ const b=config136
+ if(b.epoch!==epoch83||b.amount!==amount||b.element!==element||b.rate!==rate||b.power!==power||b.mult!==stats.multi||b.elite!==stats.elite){
+  b.epoch=epoch83;b.amount=amount;b.element=element;b.rate=rate;b.power=power;b.mult=stats.multi;b.elite=stats.elite
+  b.version=++splashes136
+ }
+ const version=b.version,m=meter134,base=Math.floor(rate),fraction=rate%1
+ let total=0,peak=0,hits=0,crits=0
+ for(let i=0;i<list.length;i++){
+  const a=list[i],o=a.o
+  
+  if(a.type>=8){if(o.hp>0&&!o.shift68)hit(o,amount,0,false,null,false,false,null,element,'weapon');continue}
+  const hp=a.hp;if(hp<=0||a.skip)continue
+  const exposed=a.exposure>0
+  if(a.version!==version||a.exposed!==exposed){
+   a.version=version;a.exposed=exposed
+   a.factor=multiplier44(element,a.affinity,o)
+   const raw=(a.type>=7?amount*stats.elite:amount)*power
+   a.base=(base?raw*critFactor53(base):raw)*a.factor
+   a.up=raw*critFactor53(base+1)*a.factor
+   if(exposed){a.base*=1.35;a.up*=1.35}
+   a.normalLabel=a.critLabel=null
+  }
+  const up=r()<fraction,tier=up?base+1:base,d=up?a.up:a.base
+  const left=hp-d;a.hp=left;a.flash=.12
+  const actual=Math.min(d,left+d)
+  if(actual>0){hits++;total+=actual;peak=Math.max(peak,actual);if(tier)crits++}
+  if(settings134.labels&&d>0){
+   const label=tier?a.critLabel:a.normalLabel
+   if(!label){
+    tally22(o,d,tier,a.factor)
+    if(tier)a.critLabel=o.damageLabel;else a.normalLabel=o.damageLabel
+   }else{
+    label.sum+=d;label.tier=Math.max(label.tier,tier);label.s=null
+   }
+  }
+ }
+ if(hits&&m){
+  if(m.last135!==time){advanceMeter134();m.last135=time}
+  m.bins[m.tick%51]+=total;m.total+=total;m.hits+=hits;m.crits+=crits
+  m.peak=Math.max(m.peak,peak);m.by.Splash=(m.by.Splash||0)+total
+  m.element[element]=(m.element[element]||0)+total
+ }
+}
+
+// Many homing shots revisit the same tiles. Sort by distance to tile center
+// once, and stop when the nearest possible unseen center is already farther.
+function homing136(p,ignore){
+ const x=p.x,z=p.z,c=coords82,tile=tile136(x,z)
+ const cx=Math.floor(x*.5)*2+1,cz=Math.floor(z*.5)*2+1
+ if(!tile.sorted){
+  const n=E.length
+  if(!tile.order||tile.order.length<n){
+   tile.order=new Uint32Array(n*2);tile.dist=new Float64Array(n*2)
+  }
+  const order=tile.order,dist=tile.dist
+  for(let i=0;i<n;i++){
+   dist[i]=(cx-c.x[i])**2+(cz-c.z[i])**2
+   order[i]=i
+  }
+  order.subarray(0,n).sort((a,b)=>dist[a]-dist[b])
+  tile.sorted=true
+ }
+ const marked=marked136===ignore,delta=tile.drift+Math.sqrt((x-cx)**2+(z-cz)**2)
+ let best=Infinity,idx=E.length,limit=Infinity
+ for(let j=0;j<E.length;j++){
+  const i=tile.order[tile.offset140+j]
+  if(tile.dist[tile.offset140+i]>limit)break
+  if(marked&&(bits137[i>>>5]&(1<<(i&31))))continue
+  const d=(x-c.x[i])**2+(z-c.z[i])**2
+  if((d<best||d===best&&i<idx)&&E[i].hp>0&&(marked||!ignore.has(E[i]))){
+   best=d;idx=i;limit=(Math.sqrt(d)+delta+.000001)**2
+  }
+ }
+ return E[idx]
+}
+
+
+
+
+// Dense hit history for piercing shots. Keep Set semantics when a roster changes.
+let roster137=[],generation137=0
+function refreshRoster137(){
+ let changed=roster137.length!==E.length
+ for(let i=0;i<E.length&&!changed;i++)changed=roster137[i]!==E[i]
+ if(changed){roster137=E.slice();generation137++}
+}
+function history137(set){
+ if(set.generation137!==generation137||set.count137!==set.size){
+  const words=(E.length+31)>>>5
+  if(!set.bits137||set.bits137.length<words)set.bits137=new Uint32Array(words)
+  else set.bits137.fill(0)
+  for(const e of set)if(E[e.slot136]===e)set.bits137[e.slot136>>>5]|=1<<(e.slot136&31)
+  set.generation137=generation137;set.count137=set.size
+ }
+ return set.bits137
+}
+function remember137(set,e){
+ set.add(e)
+ if(marked136===set&&set.generation137===generation137){
+  set.bits137[e.slot136>>>5]|=1<<(e.slot136&31);set.count137=set.size
+ }
+}
+function clearHistory137(set){set.clear();set.generation137=-1}
+
+// The sprite renderer consumes only position, dimensions and animation time.
+// Keep the original root for weapon callbacks and use no disposable child mesh.
+const sprites137=new Set(['nature','swarm','shock','star','fire','frost','arcane'])
+function startSprite137(s,kind,dt){
+ const w=s.width?2.2*s.width:kind==='swarm'?.88:1.16
+ const size=(s.heavy?1.25:1)*(1+.035*Math.min((s.weaponLevel||1)-1,8))
+ s.w137=w*size;s.h137=(s.width?.68:w*.75)*size
+ s.kind23=kind;s.age23=dt;s.flat137=true
+ s.root.clear()
+}
+
+
+// The swarm uses the shared quad batch. It never enters the scene graph.
+// Keep the same position and scale API without per-shot matrices and events.
+class SpriteRoot140 {
+ constructor(){this.position=new V();this.scale=new V(1,1,1);this.rotation={y:0};this.children=[];this.userData={}}
+ clear(){return this}
+ removeFromParent(){return this}
+}
+// The worker builds conservative candidate lists while the current frame renders.
+// Only the main thread rolls damage, selects hits, or changes the world.
+function makeGrid137({x,z,size,keys,reach,scale,recycle}){
+ const n=x.length,m=keys.length,stride=n+1
+ const obtain=(key,Type,count)=>recycle?.[key]?.length>=count?recycle[key]:new Type(count)
+ const splash=obtain("splash",Uint16Array,n*stride),contact=obtain("contact",Uint16Array,m*stride)
+ const order=obtain("order",Uint16Array,m*n),distance=obtain("distance",Float64Array,m*n)
+ // Native numeric sort avoids a JS comparator for every pair. Store a
+ // conservative distance floor in the high bits and the spawn slot in the
+ // low ten. homing136 always compares the exact live distance, including ties.
+ const rank=new Float64Array(n)
+ const pad=1.25,limit=(reach+2*pad+.00001)**2
+ for(let i=0;i<n;i++){
+  let k=i*stride
+  for(let j=0;j<n;j++)if(j!==i&&(x[j]-x[i])**2+(z[j]-z[i])**2<=limit)splash[++k]=j
+  splash[i*stride]=k-i*stride
+ }
+ for(let t=0;t<m;t++){
+  const key=keys[t],ix=Math.floor((key+32768)/65536)
+  const a=ix*2+1,b=(key-ix*65536)*2+1,offset=t*n
+  let k=t*stride
+  for(let j=0;j<n;j++){
+   const dx=Math.abs(x[j]-a),dz=Math.abs(z[j]-b)
+   const r=.85*size[j]*scale+pad+1.26
+   if(Math.max(0,dx-1)**2+Math.max(0,dz-1)**2<=r*r)contact[++k]=j
+   const bucket=Math.min(2**42,Math.floor((dx*dx+dz*dz)*65536))
+   rank[j]=bucket*1024+j
+  }
+  contact[t*stride]=k-t*stride
+  rank.sort()
+  for(let k=0;k<n;k++){
+   const j=order[offset+k]=rank[k]&1023
+   distance[offset+j]=(rank[k]-j)/67108864
+  }
+ }
+ return {x,z,size,keys,reach,scale,pad,n,splash,contact,order,distance}
+}
+const planner137={worker:null,busy:false,failed:false,ready:null,active:null,used:0,sent:0}
+function startGrid137(){
+ const a=planner137
+ if(a.failed||a.worker)return
+ let url
+ try{
+  url=URL.createObjectURL(new Blob(['const plan=',makeGrid137.toString(),';onmessage=e=>{const a=plan(e.data);postMessage(a,Object.values(a).filter(ArrayBuffer.isView).map(v=>v.buffer))}'],{type:'text/javascript'}))
+  const w=a.worker=new Worker(url)
+  w.onmessage=({data})=>{
+   data.tiles=new Map()
+   for(let i=0;i<data.keys.length;i++)data.tiles.set(data.keys[i],i)
+   // The previous grid is retired. Transfer its buffers back only on
+   // the next pass, after clearTiles136 releases all borrowed views.
+   const old=a.ready
+   if(old&&old.n===data.n)a.spare={splash:old.splash,contact:old.contact,order:old.order,distance:old.distance}
+   a.ready=data;a.busy=false
+  }
+  w.onerror=()=>{w.terminate();a.worker=null;a.ready=null;a.failed=true;a.busy=false}
+ }catch{a.failed=true}
+ finally{if(url)URL.revokeObjectURL(url)}
+}
+function plan137(){
+ const a=planner137,n=E.length
+ if(!coords82.active||shots.length<350||n>1024||a.busy||a.failed||!tiles136.size)return
+ startGrid137()
+ if(!a.worker)return
+ const c=coords82,x=c.x.slice(0,n),z=c.z.slice(0,n),size=c.size.slice(0,n)
+ const keys=new Int32Array(Math.min(256,tiles136.size))
+ let i=0
+ for(const key of tiles136.keys()){keys[i++]=key;if(i===keys.length)break}
+ const recycle=a.spare;a.spare=null
+ const transfer=[x.buffer,z.buffer,size.buffer,keys.buffer]
+ if(recycle)for(const view of Object.values(recycle))transfer.push(view.buffer)
+ try{
+  a.worker.postMessage({x,z,size,keys,reach:3*stats.size,scale:c.scale136,recycle},transfer)
+  a.busy=true;a.sent++
+ }catch{a.worker.terminate();a.worker=null;a.failed=true}
+}
+function accept137(){
+ const a=planner137,g=a.ready,c=coords82
+ a.active=null
+ if(!g||g.n!==E.length||g.scale!==c.scale136||g.reach!==3*stats.size)return
+ let max=0
+ for(let i=0;i<g.n;i++){
+  if(g.size[i]!==c.size[i])return
+  max=Math.max(max,(g.x[i]-c.x[i])**2+(g.z[i]-c.z[i])**2)
+ }
+ if(!(max<=g.pad*g.pad))return
+ g.drift=Math.sqrt(max);a.active=g;a.used++
+}
 let training134=false,meter134
 function resetMeter134(){
  meter134={total:0,peak:0,hits:0,crits:0,by:{},element:{},bins:new Float64Array(51),tick:Math.floor(time*10)}
